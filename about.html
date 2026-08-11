@@ -34,6 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 
@@ -51,9 +52,13 @@
   <a href="index.html" class="nav-logo">L N</a>
   <div class="nav-links-inline mono" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>home</a>
-    <a href="work.html"><span class="midx">02</span>work</a>
-    <a href="about.html"><span class="midx">03</span>about</a>
-    <a href="contact.html"><span class="midx">04</span>contact</a>
+    <a href="about.html"><span class="midx">02</span>about</a>
+    <a href="skills.html"><span class="midx">03</span>skills</a>
+    <a href="work.html"><span class="midx">04</span>work</a>
+    <a href="journey.html"><span class="midx">05</span>journey</a>
+    <a href="certs.html"><span class="midx">06</span>certs</a>
+    <a href="events.html"><span class="midx">07</span>events</a>
+    <a href="contact.html"><span class="midx">08</span>contact</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false">
     MENU
@@ -63,9 +68,13 @@
 <div id="menuOverlay">
   <nav class="menu-links" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>Home</a>
-    <a href="work.html"><span class="midx">02</span>Work</a>
-    <a href="about.html"><span class="midx">03</span>About</a>
-    <a href="contact.html"><span class="midx">04</span>Contact</a>
+    <a href="about.html"><span class="midx">02</span>About</a>
+    <a href="skills.html"><span class="midx">03</span>Skills</a>
+    <a href="work.html"><span class="midx">04</span>Work</a>
+    <a href="journey.html"><span class="midx">05</span>Journey</a>
+    <a href="certs.html"><span class="midx">06</span>Certs</a>
+    <a href="events.html"><span class="midx">07</span>Events</a>
+    <a href="contact.html"><span class="midx">08</span>Contact</a>
   </nav>
   <div class="menu-foot">
     <span>Chennai, India — GMT+5:30</span>
@@ -86,7 +95,7 @@
 </div>
 
 <!-- ABOUT -->
-<section id="about" style="padding-top:40px;">
+<section id="about" data-rail="story" style="padding-top:40px;">
   <div class="wrap reveal">
     <span class="eyebrow">About</span>
     <h2 class="section-title">Currently pursuing a B.Tech in AI &amp; Data Science at Saveetha Engineering College.</h2>
@@ -109,167 +118,9 @@
       <a class="proof-link" href="work.html#certificates" data-cursor="VIEW">All Certifications →</a>
     </div>
 
-    <div class="tl-block" style="margin-top:70px;">
-      <span class="eyebrow">Work experience</span>
-      <div class="t-item">
-        <div class="t-date mono">JUN 2025 — JUL 2025</div>
-        <div>
-          <h4>Machine Learning Intern</h4>
-          <div class="t-sub">PHP MasterMinds, Coimbatore</div>
-          <ul>
-            <li>Built an AI-based "Personality Prediction System through CV Analysis."</li>
-            <li>Executed AI and data-analysis tasks with strong problem-solving skills.</li>
-            <li>Learned practical implementation of AI concepts, CV processing, and personality-prediction techniques.</li>
-            <li>Demonstrated professionalism and task ownership throughout the internship.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="tl-block">
-      <span class="eyebrow">Education</span>
-      <div class="t-item">
-        <div class="t-date mono">2024 — 2028</div>
-        <div>
-          <h4>B.Tech, Artificial Intelligence and Data Science</h4>
-          <div class="t-sub">Saveetha Engineering College</div>
-          <p class="cgpa">CGPA: 8.60 / 10</p>
-        </div>
-      </div>
-      <div class="t-item">
-        <div class="t-date mono">2024</div>
-        <div>
-          <h4>Senior Secondary (XII), Science</h4>
-          <div class="t-sub">Seventh Day Adventist Matriculation HSS, Hosur — Tamil Nadu State Board</div>
-          <p class="cgpa">92.67%</p>
-        </div>
-      </div>
-      <div class="t-item">
-        <div class="t-date mono">2022</div>
-        <div>
-          <h4>Secondary (X)</h4>
-          <div class="t-sub">Seventh Day Adventist Matriculation HSS, Hosur — Tamil Nadu State Board</div>
-          <p class="cgpa">87.40%</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="skills-wrap">
-      <span class="eyebrow">Skills &amp; tools</span>
-      <div class="skill-col">
-        <span class="glabel">LANGUAGES</span>
-        <div class="chip-row"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">TypeScript</span></div>
-      </div>
-      <div class="skill-col">
-        <span class="glabel">AI / MACHINE LEARNING</span>
-        <div class="chip-row"><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">Pandas</span><span class="chip">NLP</span></div>
-      </div>
-      <div class="skill-col">
-        <span class="glabel">WEB &amp; BACKEND</span>
-        <div class="chip-row"><span class="chip">React</span><span class="chip">Fastify</span><span class="chip">Streamlit</span><span class="chip">Prisma</span></div>
-      </div>
-      <div class="skill-col">
-        <span class="glabel">DATABASES</span>
-        <div class="chip-row"><span class="chip">PostgreSQL</span><span class="chip">SQLite</span><span class="chip">MongoDB</span><span class="chip">Firebase</span></div>
-      </div>
-      <div class="skill-col">
-        <span class="glabel">TOOLS &amp; PRACTICES</span>
-        <div class="chip-row"><span class="chip">Git / GitHub</span><span class="chip">Docker</span><span class="chip">REST APIs</span><span class="chip">RBAC</span><span class="chip">Agile / Scrum</span></div>
-      </div>
-    </div>
-
-    <div class="tl-block" style="border-top:none; padding-top:0;">
-      <span class="eyebrow">Achievements &amp; competitions</span>
-    </div>
-
-    <div class="ach-card" style="border-top:1px solid var(--line);">
-      <span class="ach-badge mono">ACHIEVEMENT</span>
-      <div>
-        <h4>THREX Hackathon · National Level</h4>
-        <p>Advanced to the pre-finals. Collaborated in a team environment to solve real-world problems, showcasing innovation, problem-solving, and technical skills.</p>
-      </div>
-      <button class="ach-link mono" onclick="openModal('ach02')" data-cursor="VIEW">View Writ →</button>
-    </div>
-
-    <div class="ach-card">
-      <span class="ach-badge mono">PARTICIPATION</span>
-      <div>
-        <h4>Doctor Developer Hackathon at E-Summit 2026</h4>
-        <p>Collaborated in a team to develop innovative technology solutions, enhancing problem-solving, teamwork, and software development skills in a competitive hackathon environment.</p>
-      </div>
-      <button class="ach-link mono" onclick="openModal('ach01')" data-cursor="VIEW">View Writ →</button>
-    </div>
-
-    <div class="ach-card">
-      <span class="ach-badge mono">PARTICIPATION</span>
-      <div>
-        <h4>Byte Beat · Capture The Flag</h4>
-        <p>Participated in the Capture the Flag (CTF) event at ByteBeat 2025, organized by SRM Institute of Science and Technology. Solved cybersecurity challenges involving cryptography, web security, reverse engineering, digital forensics, and network security.</p>
-      </div>
-      <button class="ach-link mono" onclick="openModal('ach03')" data-cursor="VIEW">View Writ →</button>
-    </div>
-
-    <div class="ach-card">
-      <span class="ach-badge mono">PARTICIPATION</span>
-      <div>
-        <h4>TECHNOVIT · Prompt-a-thon</h4>
-        <p>Participated in Prompt-a-thon at TechnoVIT'25, organized by VIT Chennai, where participants created effective AI prompts to solve real-world challenges. The event enhanced prompt engineering, problem-solving, and generative AI application skills.</p>
-      </div>
-      <button class="ach-link mono" onclick="openModal('ach04')" data-cursor="VIEW">View Writ →</button>
-    </div>
-
-    <div class="ach-card">
-      <span class="ach-badge mono">RECOGNITION</span>
-      <div>
-        <h4>TATA Crucible Campus Quiz 2025</h4>
-        <p>Participated in the TATA Crucible Campus Quiz 2025, demonstrating knowledge across business, technology, current affairs, and general awareness in a national-level quiz competition. Strengthened analytical thinking and competitive aptitude.</p>
-      </div>
-      <button class="ach-link mono" onclick="openModal('ach05')" data-cursor="VIEW">View Writ →</button>
-    </div>
   </div>
 </section>
 
-<!-- ACHIEVEMENT MODALS -->
-<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
-  <div class="modal-box" id="modalBox">
-    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
-    <div id="modalContent"></div>
-  </div>
-</div>
-
-<template id="tpl-ach01">
-  <img class="m-cert-image" src="assets/certs/cert-17.png" alt="Certificate of Participation, Doctor Developer Hackathon at E-Summit 2026, issued to Lakshmidhar N by SRM Institute of Science and Technology" />
-  <h2>Doctor Developer Hackathon at E-Summit 2026</h2>
-  <span class="m-year mono">SRMIST // E-CELL · FEB 4–5, 2026</span>
-  <p class="m-desc">Collaborated in a team to develop innovative technology solutions, enhancing problem-solving, teamwork, and software development skills in a competitive hackathon environment.</p>
-</template>
-
-<template id="tpl-ach02">
-  <img class="m-cert-image" src="assets/certs/threx.png" alt="Certificate of Participation, THREX National Level Hackathon, issued to Lakshmidhar N by SRM Institute of Science and Technology" />
-  <h2>THREX Hackathon · National Level</h2>
-  <span class="m-year mono">SRMIST // FEB 1–2, 2026</span>
-  <p class="m-desc">Advanced to the pre-finals. Collaborated in a team environment to solve real-world problems, showcasing innovation, problem-solving, and technical skills.</p>
-</template>
-
-<template id="tpl-ach03">
-  <img class="m-cert-image" src="assets/certs/ctf.png" alt="Certificate of Participation, Capture the Flag Event, issued to Lakshmidhar N by SRM Institute of Science and Technology" />
-  <h2>Byte Beat · Capture The Flag</h2>
-  <span class="m-year mono">SRMIST // OCT 15, 2025</span>
-  <p class="m-desc">Participated in the Capture the Flag (CTF) event at ByteBeat 2025, organized by SRM Institute of Science and Technology. Solved cybersecurity challenges involving cryptography, web security, reverse engineering, digital forensics, and network security to strengthen practical ethical hacking and problem-solving skills.</p>
-</template>
-
-<template id="tpl-ach04">
-  <img class="m-cert-image" src="assets/certs/promptathon.jpg" alt="Certificate of Participation, Prompt-a-thon, issued to Lakshmidhar N by Vellore Institute of Technology" />
-  <h2>TECHNOVIT · Prompt-a-thon</h2>
-  <span class="m-year mono">VIT // OCT 28, 2025</span>
-  <p class="m-desc">Participated in Prompt-a-thon at TechnoVIT'25, organized by VIT Chennai, where participants created effective AI prompts to solve real-world challenges. The event enhanced prompt engineering, problem-solving, and generative AI application skills.</p>
-</template>
-
-<template id="tpl-ach05">
-  <img class="m-cert-image" src="assets/certs/cert-18.png" alt="TATA Crucible Campus Quiz 2025 certificate, issued to Lakshmidhar N" />
-  <h2>TATA Crucible Campus Quiz 2025</h2>
-  <p class="m-desc">Participated in the TATA Crucible Campus Quiz 2025, demonstrating knowledge across business, technology, current affairs, and general awareness in a national-level quiz competition. Strengthened analytical thinking, problem-solving, and competitive aptitude while engaging with participants from diverse academic backgrounds.</p>
-</template>
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -287,11 +138,15 @@
       <a class="icon-btn" href="https://leetcode.com/u/lakshmidhar_23/" target="_blank" rel="noopener" aria-label="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.895 1.494 3.875l4.347 4.361c.981.979 2.337 1.452 3.834 1.452s2.853-.512 3.835-1.494l2.609-2.637c.514-.514.496-1.366-.039-1.901-.535-.535-1.386-.553-1.9-.039zM20.811 13.01H10.666c-.702 0-1.27.57-1.27 1.318 0 .698.568 1.317 1.27 1.317h10.145c.703 0 1.315-.619 1.315-1.317 0-.748-.612-1.318-1.315-1.318z"/></svg></a>
     </div>
     </div>
-    <div class="footer-col">
+    <div class="footer-col index-col">
       <span class="glabel mono">INDEX</span>
       <a href="index.html">Home</a>
-      <a href="work.html">Work</a>
       <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="work.html">Work</a>
+      <a href="journey.html">Journey</a>
+      <a href="certs.html">Certs</a>
+      <a href="events.html">Events</a>
     </div>
     <div class="footer-col">
       <span class="glabel mono">CONNECT</span>
@@ -304,7 +159,7 @@
     <span id="copyYear">© 2026 Lakshmidhar N — All rights reserved</span>
     <span class="sys-info mono">
       <span>[GEO] Chennai, IND &middot; 13.08&deg;N, 80.27&deg;E</span>
-      <span>[VERSION] 1.2.0</span>
+      <span>[VERSION] 2.0.0</span>
       <span class="liveClock">[DATE] &mdash;</span>
     </span>
   </div>
@@ -313,5 +168,6 @@
 <button id="toTop" aria-label="Back to top">↑</button>
 
 <script src="js/main.js"></script>
+<script src="js/v2.js"></script>
 </body>
 </html>

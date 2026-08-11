@@ -34,8 +34,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
+
+<!-- INTRO SEQUENCE — see js/intro.js to swap in a real video file -->
+<div id="intro">
+  <video id="introVideo" muted playsinline preload="auto"></video>
+  <div class="intro-stage">
+    <div class="intro-rule"></div>
+    <h1 class="intro-title" id="introTitle">LAKSHMIDHAR N.</h1>
+    <div class="intro-sub">AI / ML Engineer &nbsp;&middot;&nbsp; Full-stack builder &nbsp;&middot;&nbsp; Portfolio 2026</div>
+  </div>
+  <div class="intro-foot">
+    <span id="introCount">000</span>
+    <span>CHENNAI, IN &nbsp;&middot;&nbsp; 13.08&deg;N, 80.27&deg;E</span>
+  </div>
+  <div class="intro-bar"><i id="introBar"></i></div>
+  <button id="introSkip" type="button">SKIP &rarr;</button>
+  <div class="intro-wipe" aria-hidden="true"><i style="--c:0"></i><i style="--c:1"></i><i style="--c:2"></i><i style="--c:3"></i><i style="--c:4"></i><i style="--c:5"></i></div>
+</div>
+<script src="js/intro.js"></script>
 
 <div id="progress"></div>
 
@@ -51,9 +70,13 @@
   <a href="index.html" class="nav-logo">L N</a>
   <div class="nav-links-inline mono" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>home</a>
-    <a href="work.html"><span class="midx">02</span>work</a>
-    <a href="about.html"><span class="midx">03</span>about</a>
-    <a href="contact.html"><span class="midx">04</span>contact</a>
+    <a href="about.html"><span class="midx">02</span>about</a>
+    <a href="skills.html"><span class="midx">03</span>skills</a>
+    <a href="work.html"><span class="midx">04</span>work</a>
+    <a href="journey.html"><span class="midx">05</span>journey</a>
+    <a href="certs.html"><span class="midx">06</span>certs</a>
+    <a href="events.html"><span class="midx">07</span>events</a>
+    <a href="contact.html"><span class="midx">08</span>contact</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false">
     MENU
@@ -63,9 +86,13 @@
 <div id="menuOverlay">
   <nav class="menu-links" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>Home</a>
-    <a href="work.html"><span class="midx">02</span>Work</a>
-    <a href="about.html"><span class="midx">03</span>About</a>
-    <a href="contact.html"><span class="midx">04</span>Contact</a>
+    <a href="about.html"><span class="midx">02</span>About</a>
+    <a href="skills.html"><span class="midx">03</span>Skills</a>
+    <a href="work.html"><span class="midx">04</span>Work</a>
+    <a href="journey.html"><span class="midx">05</span>Journey</a>
+    <a href="certs.html"><span class="midx">06</span>Certs</a>
+    <a href="events.html"><span class="midx">07</span>Events</a>
+    <a href="contact.html"><span class="midx">08</span>Contact</a>
   </nav>
   <div class="menu-foot">
     <span>Chennai, India — GMT+5:30</span>
@@ -79,79 +106,107 @@
     </span>
   </div>
 </div>
-<div class="marquee-wrap">
-  <div class="marquee-track">
-    <span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
-  </div>
-</div>
-
 <!-- HERO -->
-<section class="hero" id="home">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <div class="tagrow">
-        <span class="tag">AI &amp; DATA SCIENCE</span>
-        <span class="tag">DATA SYSTEMS</span>
-        <span class="tag">PYTHON / SQL</span>
-      </div>
-      <h1 class="hero-name" data-decode="LAKSHMIDHAR N"></h1>
-      <p class="hero-tag mono">AI/ML Engineer &amp; Full-Stack Developer — in the making.</p>
-      <p class="lede">B.Tech AI &amp; Data Science engineer who builds ML systems people can actually trust and ship them end to end — from model to interface. Four production-style projects across churn prediction, hospital operations, resume intelligence, and voice control, backed by 19+ verified certifications.</p>
-
-      <div class="cred-strip">
-        <span class="cred-chip"><span class="dot"></span><strong>4</strong>&nbsp;projects shipped</span>
-        <span class="cred-chip"><span class="dot"></span><strong>19+</strong>&nbsp;certifications</span>
-        <span class="cred-chip"><span class="dot"></span><strong>8.60</strong>&nbsp;CGPA</span>
-        <span class="cred-chip"><span class="dot"></span>Hackathon finalist</span>
-      </div>
-
-      <div class="btn-row">
-        <a href="work.html" class="btn btn-primary" data-cursor="VIEW">View my work →</a>
-        <a href="./Resume.pdf" class="btn btn-ghost" data-cursor="GET" download>Download résumé ↓</a>
-      </div>
+<section class="hero" id="home" data-rail="intro">
+  <div class="wrap">
+    <div class="hero-status">
+      <span class="hs"><span class="dot"></span>AVAILABLE FOR WORK</span>
+      <span class="hs">B.TECH AI &amp; DATA SCIENCE</span>
+      <span class="hs">CHENNAI, IN — 2026</span>
     </div>
-    <div class="hero-portrait-col">
+
+    <h1 class="hero-name"><span data-decode="LAKSHMIDHAR N"></span><em>.</em></h1>
+
+    <div class="hero-role">
+      <span class="hr-main">AI/ML Engineer</span>
+      <span class="hr-sub">/ full-stack builder</span>
+    </div>
+
+    <div class="hero-split">
+      <div>
+        <p class="hero-lede">I build machine-learning systems people can actually trust — models that explain <em style="font-style:italic;color:var(--ink)">why</em>, not just <em style="font-style:italic;color:var(--ink)">what</em> — and I ship them end to end, from the model to the interface someone actually uses.</p>
+        <div class="btn-row">
+          <a href="work.html" class="btn btn-primary" data-cursor="VIEW">Selected work →</a>
+          <a href="./Resume.pdf" class="btn btn-ghost" data-cursor="GET" download>Download résumé ↓</a>
+        </div>
+      </div>
       <div class="hero-portrait">
         <img src="assets/profile.jpg" alt="Portrait of Lakshmidhar N" />
         <span class="hero-portrait-tag mono"><span class="dot"></span>Available for work</span>
       </div>
-      <div class="icon-row">
-      <a class="icon-btn" href="https://github.com/lakshmidharn2007-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5 21.3 0 42.8 2.9 62.8 8.5 0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg></a>
-      <a class="icon-btn" href="https://www.linkedin.com/in/lakshmidharn-231107u/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
-      <a class="icon-btn" href="mailto:lakshmidhar2007@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Zm2 .35v.5l6.4 4.9a1 1 0 0 0 1.2 0L19 6.35v-.5H5Zm14 2.4-5.85 4.48a2.5 2.5 0 0 1-3.05 0L5 8.25V18h14V8.25Z"/></svg></a>
-      <a class="icon-btn" href="https://leetcode.com/u/lakshmidhar_23/" target="_blank" rel="noopener" aria-label="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.895 1.494 3.875l4.347 4.361c.981.979 2.337 1.452 3.834 1.452s2.853-.512 3.835-1.494l2.609-2.637c.514-.514.496-1.366-.039-1.901-.535-.535-1.386-.553-1.9-.039zM20.811 13.01H10.666c-.702 0-1.27.57-1.27 1.318 0 .698.568 1.317 1.27 1.317h10.145c.703 0 1.315-.619 1.315-1.317 0-.748-.612-1.318-1.315-1.318z"/></svg></a>
     </div>
+
+    <div class="hero-foot">
+      <span class="scroll-cue">SCROLL <i></i></span>
+      <div class="icon-row hero-socials">
+        <a class="icon-btn" href="https://github.com/lakshmidharn2007-code" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5 21.3 0 42.8 2.9 62.8 8.5 0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/lakshmidharn-231107u/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
+        <a class="icon-btn" href="mailto:lakshmidhar2007@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h15A1.5 1.5 0 0 1 21 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5v-13Zm2 .35v.5l6.4 4.9a1 1 0 0 0 1.2 0L19 6.35v-.5H5Zm14 2.4-5.85 4.48a2.5 2.5 0 0 1-3.05 0L5 8.25V18h14V8.25Z"/></svg></a>
+        <a class="icon-btn" href="https://leetcode.com/u/lakshmidhar_23/" target="_blank" rel="noopener" aria-label="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.895 1.494 3.875l4.347 4.361c.981.979 2.337 1.452 3.834 1.452s2.853-.512 3.835-1.494l2.609-2.637c.514-.514.496-1.366-.039-1.901-.535-.535-1.386-.553-1.9-.039zM20.811 13.01H10.666c-.702 0-1.27.57-1.27 1.318 0 .698.568 1.317 1.27 1.317h10.145c.703 0 1.315-.619 1.315-1.317 0-.748-.612-1.318-1.315-1.318z"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- QUICK INFO -->
-<section style="padding-top:0; padding-bottom:0;">
-  <div class="wrap reveal">
-    <div class="quick-info">
-      <div class="quick-info-item">
-        <span class="glabel mono">FOCUS</span>
-        <span>Machine Learning &amp; Full-Stack Engineering</span>
+<!-- DUAL MARQUEE BAND -->
+<div class="mq-band" aria-hidden="true">
+  <div class="mq-row">
+    <div class="mq-inner">
+      <span>AI &amp; Data Science Engineer</span><span>Python • SQL • TypeScript</span><span>Explainable ML Systems</span><span>5 Hackathons &amp; Technical Events</span><span>17 Verified Certifications</span><span>Machine Learning Intern</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>AI &amp; Data Science Engineer</span><span>Python • SQL • TypeScript</span><span>Explainable ML Systems</span><span>5 Hackathons &amp; Technical Events</span><span>17 Verified Certifications</span><span>Machine Learning Intern</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
+    </div>
+  </div>
+  <div class="mq-row rev">
+    <div class="mq-inner">
+      <span>Building trustworthy ML systems</span><span>Full-stack product engineering</span><span>Chennai, India</span><span>Deepening into PyTorch</span><span>Model to interface</span><span>Open to internships</span><span>End-to-end delivery</span><span>Building trustworthy ML systems</span><span>Full-stack product engineering</span><span>Chennai, India</span><span>Deepening into PyTorch</span><span>Model to interface</span><span>Open to internships</span><span>End-to-end delivery</span>
+    </div>
+  </div>
+</div>
+
+<!-- COUNTERS -->
+<section id="numbers" data-rail="numbers" style="padding:0;">
+  <div class="count-row">
+    <div class="count-cell">
+      <span class="count-idx">01</span>
+      <span class="count-num" data-to="8.60" data-dec="2">0.00</span>
+      <span class="count-lbl">CGPA</span>
+    </div>
+    <div class="count-cell">
+      <span class="count-idx">02</span>
+      <span class="count-num" data-to="4" data-dec="0">0</span>
+      <span class="count-lbl">Projects shipped</span>
+    </div>
+    <div class="count-cell">
+      <span class="count-idx">03</span>
+      <span class="count-num" data-to="5" data-dec="0">0</span>
+      <span class="count-lbl">Hackathons &amp; events</span>
+    </div>
+    <div class="count-cell">
+      <span class="count-idx">04</span>
+      <span class="count-num" data-to="17" data-dec="0">0</span>
+      <span class="count-lbl">Certifications</span>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy" data-rail="philosophy">
+  <div class="wrap">
+    <div class="philo">
+      <div class="philo-block rise">
+        <span class="glabel mono">PHILOSOPHY</span>
+        <p>A model that can't explain itself isn't finished. I build systems that show their reasoning in language a person can act on.</p>
       </div>
-      <div class="quick-info-item">
-        <span class="glabel mono">EDUCATION</span>
-        <span>B.Tech AI &amp; Data Science, 2024–2028</span>
-      </div>
-      <div class="quick-info-item">
-        <span class="glabel mono">LOCATION</span>
-        <span>Chennai, India</span>
-      </div>
-      <div class="quick-info-item">
-        <span class="glabel mono">AVAILABILITY</span>
-        <span>Open to internships &amp; collaborations</span>
+      <div class="philo-block rise" style="--d:120ms">
+        <span class="glabel mono">WORKING PRINCIPLE</span>
+        <p>A notebook isn't a product. I don't stop at a trained model — I ship the interface around it, and own it end to end.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- CURRENTLY BUILDING -->
-<section class="building-section">
-  <div class="wrap reveal">
+<section id="now" data-rail="right now" class="building-section" style="padding-top:0;">
+  <div class="wrap">
     <span class="eyebrow">Right now</span>
     <h2 class="section-title" style="margin-bottom:36px;">Currently building.</h2>
     <div class="building-card">
@@ -166,78 +221,78 @@
   </div>
 </section>
 
-<!-- FEATURED PROJECT -->
-<section>
-  <div class="wrap reveal">
-    <span class="eyebrow">Featured work</span>
-    <h2 class="section-title" style="margin-bottom:36px;">Telecom customer churn prediction.</h2>
-    <div class="featured-card">
-      <div>
-        <span class="featured-eyebrow mono">PROBLEM → SOLUTION</span>
-        <h3>Turning churn probabilities into plain-language retention advice.</h3>
-        <p>Telecom businesses lose customers silently — by the time churn shows up in the numbers, it's too late to act. This app predicts who's at risk, explains <em>why</em> in plain language instead of raw probabilities, and recommends specific retention strategies — built for business users, not data scientists.</p>
-        <div class="btn-row" style="margin-top:24px;">
-          <a href="work.html" class="btn btn-ghost" data-cursor="VIEW">See full case study →</a>
-        </div>
-      </div>
-      <div class="featured-visual">
-        <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid meet">
-          <path d="M20,120 A80,80 0 0,1 70,32" fill="none" stroke="#3a6b4a" stroke-width="14"/>
-          <path d="M70,32 A80,80 0 0,1 130,32" fill="none" style="stroke:var(--signal)" stroke-width="14"/>
-          <path d="M130,32 A80,80 0 0,1 180,120" fill="none" stroke="#6b3a3a" stroke-width="14"/>
-          <line x1="100" y1="120" x2="145" y2="72" style="stroke:var(--ink)" stroke-width="2.5"/>
-          <circle cx="100" cy="120" r="6" style="fill:var(--ink)"/>
-          <text x="100" y="142" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="var(--ink-faint)">RISK GAUGE</text>
-        </svg>
-      </div>
+<!-- SELECTED WORK -->
+<section id="work" data-rail="selected work">
+  <div class="wrap">
+    <span class="eyebrow">Selected work</span>
+    <h2 class="section-title">Four systems, four different problems.</h2>
+    <p style="color:var(--ink-dim); font-size:15px; max-width:56ch; margin:20px 0 46px;">Customer retention, hospital operations, resume intelligence, and voice control — each shipped end to end, from problem definition to a working product.</p>
+
+    <div class="wlist">
+      <a class="wrow" href="work.html" data-cursor="VIEW">
+        <span class="wrow-idx">01</span>
+        <span>
+          <h3>Telecom Customer Churn Prediction</h3>
+          <span class="wrow-meta">Machine learning / Streamlit</span>
+        </span>
+        <span class="wrow-desc">Predicts who's at risk, explains why in plain language, and recommends retention plays.</span>
+        <span class="wrow-go">→</span>
+      </a>
+      <a class="wrow" href="work.html" data-cursor="VIEW">
+        <span class="wrow-idx">02</span>
+        <span>
+          <h3>HOMIS — Hospital Management System</h3>
+          <span class="wrow-meta">Full stack / TypeScript / Postgres</span>
+        </span>
+        <span class="wrow-desc">Five role-scoped portals over one shared backend, with strict RBAC and audit logging.</span>
+        <span class="wrow-go">→</span>
+      </a>
+      <a class="wrow" href="work.html" data-cursor="VIEW">
+        <span class="wrow-idx">03</span>
+        <span>
+          <h3>AI Resume Personality Analyzer</h3>
+          <span class="wrow-meta">NLP / Firebase / Streamlit</span>
+        </span>
+        <span class="wrow-desc">Parses PDF and DOCX resumes into structured data with transparent, non-diagnostic inference.</span>
+        <span class="wrow-go">→</span>
+      </a>
+      <a class="wrow" href="work.html" data-cursor="VIEW">
+        <span class="wrow-idx">04</span>
+        <span>
+          <h3>Voice Command Model</h3>
+          <span class="wrow-meta">ML / FastAPI / Next.js</span>
+        </span>
+        <span class="wrow-desc">A generic open-website intent that generalises to sites it never saw in training.</span>
+        <span class="wrow-go">→</span>
+      </a>
+    </div>
+
+    <div class="btn-row">
+      <a href="work.html" class="btn btn-ghost" data-cursor="VIEW">All projects &amp; case studies →</a>
     </div>
   </div>
 </section>
 
 <!-- WHAT I BRING -->
-<section id="identity">
-  <div class="wrap reveal">
+<section id="identity" data-rail="strengths">
+  <div class="wrap">
     <span class="eyebrow">Where data meets <em>decisions</em></span>
-    <h2 class="section-title">What I bring to a team.</h2>
-    <div class="pillars" style="margin-top:40px;">
+    <h2 class="section-title">A system, not a list.</h2>
+    <div class="pillars" data-stagger="110" style="margin-top:40px;">
       <div class="pillar">
-        <span class="eyebrow">Data</span>
+        <span class="eyebrow">01 — Data</span>
         <h3>Database &amp; SQL fluency</h3>
         <p>Comfortable across SQL, SQLite, and PostgreSQL — designing schemas, writing queries, and shaping raw tables into something a model, or a person, can actually use.</p>
       </div>
       <div class="pillar">
-        <span class="eyebrow">Intelligence</span>
+        <span class="eyebrow">02 — Intelligence</span>
         <h3>AI / ML engineering</h3>
-        <p>Python and scikit-learn for building, evaluating, and shipping models — with a focus on explainability, not just accuracy scores. Currently deepening into PyTorch and deep learning.</p>
+        <p>Python and scikit-learn for building, evaluating, and shipping models — with a focus on explainability, not just accuracy scores. Currently deepening into PyTorch.</p>
       </div>
       <div class="pillar">
-        <span class="eyebrow">Delivery</span>
+        <span class="eyebrow">03 — Delivery</span>
         <h3>Full-stack, end to end</h3>
         <p>TypeScript, React, and Fastify on the product side — I don't stop at a trained model, I ship the interface around it. Hackathon-tested under real time pressure.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<section style="padding-top:0; padding-bottom:60px;">
-  <div class="wrap reveal">
-    <div class="stats-row">
-      <div class="stat-box">
-        <span class="stat-num" data-target="4">0</span>
-        <span class="stat-label">PROJECTS SHIPPED</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num" data-target="19">0</span>
-        <span class="stat-label">CERTIFICATIONS</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num" data-suffix="%">8.60</span>
-        <span class="stat-label">CURRENT CGPA</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num" data-target="1">0</span>
-        <span class="stat-label">ML INTERNSHIP</span>
       </div>
     </div>
   </div>
@@ -260,11 +315,15 @@
       <a class="icon-btn" href="https://leetcode.com/u/lakshmidhar_23/" target="_blank" rel="noopener" aria-label="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.895 1.494 3.875l4.347 4.361c.981.979 2.337 1.452 3.834 1.452s2.853-.512 3.835-1.494l2.609-2.637c.514-.514.496-1.366-.039-1.901-.535-.535-1.386-.553-1.9-.039zM20.811 13.01H10.666c-.702 0-1.27.57-1.27 1.318 0 .698.568 1.317 1.27 1.317h10.145c.703 0 1.315-.619 1.315-1.317 0-.748-.612-1.318-1.315-1.318z"/></svg></a>
     </div>
     </div>
-    <div class="footer-col">
+    <div class="footer-col index-col">
       <span class="glabel mono">INDEX</span>
       <a href="index.html">Home</a>
-      <a href="work.html">Work</a>
       <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="work.html">Work</a>
+      <a href="journey.html">Journey</a>
+      <a href="certs.html">Certs</a>
+      <a href="events.html">Events</a>
     </div>
     <div class="footer-col">
       <span class="glabel mono">CONNECT</span>
@@ -277,7 +336,7 @@
     <span id="copyYear">© 2026 Lakshmidhar N — All rights reserved</span>
     <span class="sys-info mono">
       <span>[GEO] Chennai, IND &middot; 13.08&deg;N, 80.27&deg;E</span>
-      <span>[VERSION] 1.2.0</span>
+      <span>[VERSION] 2.0.0</span>
       <span class="liveClock">[DATE] &mdash;</span>
     </span>
   </div>
@@ -286,5 +345,6 @@
 <button id="toTop" aria-label="Back to top">↑</button>
 
 <script src="js/main.js"></script>
+<script src="js/v2.js"></script>
 </body>
 </html>

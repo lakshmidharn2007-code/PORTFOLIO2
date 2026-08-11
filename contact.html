@@ -34,6 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 
@@ -51,9 +52,13 @@
   <a href="index.html" class="nav-logo">L N</a>
   <div class="nav-links-inline mono" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>home</a>
-    <a href="work.html"><span class="midx">02</span>work</a>
-    <a href="about.html"><span class="midx">03</span>about</a>
-    <a href="contact.html"><span class="midx">04</span>contact</a>
+    <a href="about.html"><span class="midx">02</span>about</a>
+    <a href="skills.html"><span class="midx">03</span>skills</a>
+    <a href="work.html"><span class="midx">04</span>work</a>
+    <a href="journey.html"><span class="midx">05</span>journey</a>
+    <a href="certs.html"><span class="midx">06</span>certs</a>
+    <a href="events.html"><span class="midx">07</span>events</a>
+    <a href="contact.html"><span class="midx">08</span>contact</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false">
     MENU
@@ -63,9 +68,13 @@
 <div id="menuOverlay">
   <nav class="menu-links" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>Home</a>
-    <a href="work.html"><span class="midx">02</span>Work</a>
-    <a href="about.html"><span class="midx">03</span>About</a>
-    <a href="contact.html"><span class="midx">04</span>Contact</a>
+    <a href="about.html"><span class="midx">02</span>About</a>
+    <a href="skills.html"><span class="midx">03</span>Skills</a>
+    <a href="work.html"><span class="midx">04</span>Work</a>
+    <a href="journey.html"><span class="midx">05</span>Journey</a>
+    <a href="certs.html"><span class="midx">06</span>Certs</a>
+    <a href="events.html"><span class="midx">07</span>Events</a>
+    <a href="contact.html"><span class="midx">08</span>Contact</a>
   </nav>
   <div class="menu-foot">
     <span>Chennai, India — GMT+5:30</span>
@@ -150,12 +159,7 @@
 </section>
 <!-- FOOTER -->
 <footer>
-  <div class="wrap">
-    <div class="footer-cta reveal">
-      <a href="contact.html" data-cursor="SAY HI">Let's talk <span class="arrow">→</span></a>
-    </div>
-  </div>
-  <div class="wrap footer-grid">
+<div class="wrap footer-grid">
     <div class="footer-brand">
       <p>Crafting intelligent systems from data to deployment. Engineered for clarity, built to scale.</p>
       <div class="icon-row small">
@@ -165,11 +169,15 @@
       <a class="icon-btn" href="https://leetcode.com/u/lakshmidhar_23/" target="_blank" rel="noopener" aria-label="LeetCode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.102 17.93l-2.697 2.607c-.466.467-1.111.662-1.823.662s-1.357-.195-1.824-.662l-4.332-4.363c-.467-.467-.702-1.15-.702-1.863s.235-1.357.702-1.824l4.319-4.38c.467-.467 1.125-.645 1.837-.645s1.357.195 1.823.662l2.697 2.606c.514.515 1.365.497 1.9-.038.535-.536.553-1.387.039-1.901l-2.609-2.636a5.055 5.055 0 0 0-2.445-1.337l2.467-2.503c.516-.514.498-1.366-.037-1.901-.535-.535-1.387-.552-1.902-.038l-10.1 10.101c-.981.982-1.494 2.337-1.494 3.835 0 1.498.513 2.895 1.494 3.875l4.347 4.361c.981.979 2.337 1.452 3.834 1.452s2.853-.512 3.835-1.494l2.609-2.637c.514-.514.496-1.366-.039-1.901-.535-.535-1.386-.553-1.9-.039zM20.811 13.01H10.666c-.702 0-1.27.57-1.27 1.318 0 .698.568 1.317 1.27 1.317h10.145c.703 0 1.315-.619 1.315-1.317 0-.748-.612-1.318-1.315-1.318z"/></svg></a>
     </div>
     </div>
-    <div class="footer-col">
+    <div class="footer-col index-col">
       <span class="glabel mono">INDEX</span>
       <a href="index.html">Home</a>
-      <a href="work.html">Work</a>
       <a href="about.html">About</a>
+      <a href="skills.html">Skills</a>
+      <a href="work.html">Work</a>
+      <a href="journey.html">Journey</a>
+      <a href="certs.html">Certs</a>
+      <a href="events.html">Events</a>
     </div>
     <div class="footer-col">
       <span class="glabel mono">CONNECT</span>
@@ -182,7 +190,7 @@
     <span id="copyYear">© 2026 Lakshmidhar N — All rights reserved</span>
     <span class="sys-info mono">
       <span>[GEO] Chennai, IND &middot; 13.08&deg;N, 80.27&deg;E</span>
-      <span>[VERSION] 1.2.0</span>
+      <span>[VERSION] 2.0.0</span>
       <span class="liveClock">[DATE] &mdash;</span>
     </span>
   </div>
@@ -191,5 +199,6 @@
 <button id="toTop" aria-label="Back to top">↑</button>
 
 <script src="js/main.js"></script>
+<script src="js/v2.js"></script>
 </body>
 </html>

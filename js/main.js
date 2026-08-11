@@ -124,7 +124,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* ------------------------------------------- hero decode text ------------------------------ */
-  const heroName = document.querySelector('.hero-name[data-decode]');
+  const heroName = document.querySelector('[data-decode]');
   if (heroName) {
     const full = heroName.getAttribute('data-decode') || '';
     const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&$*+-/\\';

@@ -23,7 +23,16 @@
   --mono:    'JetBrains Mono', 'SF Mono', Consolas, monospace;
 
   --ease: cubic-bezier(.16,.84,.2,1);
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
   --nav-h: 88px;
+
+  /* iOS-style glass tokens */
+  --glass-bg:     linear-gradient(150deg, rgba(244,242,236,.075), rgba(244,242,236,.018));
+  --glass-border: rgba(244,242,236,.14);
+  --glass-blur:   blur(22px) saturate(170%);
+  --glass-shadow: 0 18px 40px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.25);
+  --radius: 22px;
 }
 
 /* ---------------------------------- reset -------------------------------- */
