@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0a0a09" />
+<meta name="theme-color" content="#060814" />
 <meta name="color-scheme" content="dark" />
 <title>Certifications — Lakshmidhar N</title>
 <meta name="description" content="Seventeen verified certifications across cloud, DevOps, deep learning, databases, networking and systems programming, each linking to a verifiable credential." />
-<link rel="canonical" href="https://laksh-folio.vercel.app/certs.html" />
+<link rel="canonical" href="https://folio-laksh.vercel.app/certs.html" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://laksh-folio.vercel.app/certs.html" />
+<meta property="og:url" content="https://folio-laksh.vercel.app/certs.html" />
 <meta property="og:title" content="Certifications — Lakshmidhar N" />
 <meta property="og:description" content="Seventeen verified certifications across cloud, DevOps, deep learning, databases, networking and systems programming, each linking to a verifiable credential." />
-<meta property="og:image" content="https://laksh-folio.vercel.app/assets/og-image.png" />
+<meta property="og:image" content="https://folio-laksh.vercel.app/assets/profile.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_US" />
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Certifications — Lakshmidhar N" />
 <meta name="twitter:description" content="Seventeen verified certifications across cloud, DevOps, deep learning, databases, networking and systems programming, each linking to a verifiable credential." />
-<meta name="twitter:image" content="https://laksh-folio.vercel.app/assets/og-image.png" />
+<meta name="twitter:image" content="https://folio-laksh.vercel.app/assets/profile.jpg" />
 
 <link rel="icon" href="assets/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -32,11 +32,19 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
 </head>
-<body>
+<body data-page="certs">
+
+<!-- Animated background orbs (page-wide, behind everything) -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
 
 <div id="progress"></div>
 
@@ -53,12 +61,11 @@
   <div class="nav-links-inline mono" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>home</a>
     <a href="about.html"><span class="midx">02</span>about</a>
-    <a href="skills.html"><span class="midx">03</span>skills</a>
-    <a href="work.html"><span class="midx">04</span>work</a>
-    <a href="journey.html"><span class="midx">05</span>journey</a>
-    <a href="certs.html"><span class="midx">06</span>certs</a>
-    <a href="events.html"><span class="midx">07</span>events</a>
-    <a href="contact.html"><span class="midx">08</span>contact</a>
+    <a href="work.html"><span class="midx">03</span>work</a>
+    <a href="journey.html"><span class="midx">04</span>journey</a>
+    <a href="certs.html"><span class="midx">05</span>credentials</a>
+    <a href="contact.html"><span class="midx">06</span>contact</a>
+    <a href="./Resume.pdf" class="nav-resume mono" download data-cursor="GET"><span class="dl-icon" aria-hidden="true">↓</span>résumé</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false">
     MENU
@@ -69,12 +76,11 @@
   <nav class="menu-links" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>Home</a>
     <a href="about.html"><span class="midx">02</span>About</a>
-    <a href="skills.html"><span class="midx">03</span>Skills</a>
-    <a href="work.html"><span class="midx">04</span>Work</a>
-    <a href="journey.html"><span class="midx">05</span>Journey</a>
-    <a href="certs.html"><span class="midx">06</span>Certs</a>
-    <a href="events.html"><span class="midx">07</span>Events</a>
-    <a href="contact.html"><span class="midx">08</span>Contact</a>
+    <a href="work.html"><span class="midx">03</span>Work</a>
+    <a href="journey.html"><span class="midx">04</span>Journey</a>
+    <a href="certs.html"><span class="midx">05</span>Credentials</a>
+    <a href="contact.html"><span class="midx">06</span>Contact</a>
+    <a href="./Resume.pdf" class="menu-resume" download>↓ Download résumé (PDF)</a>
   </nav>
   <div class="menu-foot">
     <span>Chennai, India — GMT+5:30</span>
@@ -90,7 +96,7 @@
 </div>
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
+    <span>FARE</span><span>Retrieval-Augmented Generation</span><span>Grounded Document Q&amp;A</span><span>Vector Search &amp; Embeddings</span><span>THREX Hackathon Finalist</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>FARE</span><span>Retrieval-Augmented Generation</span><span>Grounded Document Q&amp;A</span><span>Vector Search &amp; Embeddings</span><span>THREX Hackathon Finalist</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
   </div>
 </div>
 
@@ -99,7 +105,7 @@
   <div class="wrap reveal">
     <span class="eyebrow">Certifications / verified credentials</span>
     <h2 class="section-title">Certifications.</h2>
-    <p style="color:var(--ink-dim); font-size:15px; max-width:620px; margin:20px 0 44px;">16 completed courses across cloud, DevOps, deep learning, databases, and systems programming — grouped by discipline. Each one links to a verifiable credential.</p>
+    <p style="color:var(--ink-dim); font-size:15px; max-width:620px; margin:20px 0 44px;">17 completed courses across cloud, DevOps, deep learning, databases, and systems programming — grouped by discipline. Each one links to a verifiable credential.</p>
 
     <div class="cert-group">
       <div class="cert-group-title">Cloud, DevOps &amp; Software Engineering <span style="color:var(--ink-faint); font-weight:normal;">— 5</span></div>
@@ -272,7 +278,7 @@
   <img class="m-cert-image" src="assets/certs/cert-cloud-computing.jpg" alt="Introduction to Cloud Computing certificate, issued to Lakshmidhar N" />
   <h2>Introduction to Cloud Computing</h2>
   <span class="m-year mono">IBM // COURSERA · FEB 12, 2026</span>
-  <p class="m-desc">Covers the fundamentals of cloud computing — service models (IaaS, PaaS, SaaS), deployment models, virtualization, and containers — as a grounding for building and deploying systems like HOMIS on real cloud infrastructure rather than a local machine.</p>
+  <p class="m-desc">Covers the fundamentals of cloud computing — service models (IaaS, PaaS, SaaS), deployment models, virtualization, and containers — as a grounding for building and deploying ML systems and services on real cloud infrastructure rather than a local machine.</p>
   <div class="m-links">
     <a href="https://coursera.org/verify/FGPTIY41CXHN" target="_blank" rel="noopener" class="btn btn-primary">VERIFY CREDENTIAL →</a>
   </div>
@@ -282,7 +288,7 @@
   <img class="m-cert-image" src="assets/certs/cert-agile-scrum.jpg" alt="Introduction to Agile Development and Scrum certificate, issued to Lakshmidhar N" />
   <h2>Introduction to Agile Development and Scrum</h2>
   <span class="m-year mono">IBM // COURSERA · MAR 8, 2026</span>
-  <p class="m-desc">Covers Agile principles and the Scrum framework — sprints, backlogs, standups, and iterative delivery — the process side of shipping projects like HOMIS in stages rather than as one large release.</p>
+  <p class="m-desc">Covers Agile principles and the Scrum framework — sprints, backlogs, standups, and iterative delivery — the process side of shipping engineering work in disciplined, iterative stages rather than as one large release.</p>
   <div class="m-links">
     <a href="https://coursera.org/verify/69VWP79O3MQL" target="_blank" rel="noopener" class="btn btn-primary">VERIFY CREDENTIAL →</a>
   </div>
@@ -292,7 +298,7 @@
   <img class="m-cert-image" src="assets/certs/cert-devops.jpg" alt="Introduction to DevOps certificate, issued to Lakshmidhar N" />
   <h2>Introduction to DevOps</h2>
   <span class="m-year mono">IBM // COURSERA · FEB 4, 2026</span>
-  <p class="m-desc">Covers the DevOps lifecycle — CI/CD, automation, monitoring, and the culture of close collaboration between development and operations — relevant to the Docker/CI scaffolding used in HOMIS.</p>
+  <p class="m-desc">Covers the DevOps lifecycle — CI/CD, automation, monitoring, and the culture of close collaboration between development and operations — relevant to deploying ML pipelines and services in production rather than on a local machine.</p>
   <div class="m-links">
     <a href="https://coursera.org/verify/BWE1X6BX0A6R" target="_blank" rel="noopener" class="btn btn-primary">VERIFY CREDENTIAL →</a>
   </div>
@@ -454,11 +460,9 @@
       <span class="glabel mono">INDEX</span>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="skills.html">Skills</a>
       <a href="work.html">Work</a>
       <a href="journey.html">Journey</a>
-      <a href="certs.html">Certs</a>
-      <a href="events.html">Events</a>
+      <a href="certs.html">Credentials</a>
     </div>
     <div class="footer-col">
       <span class="glabel mono">CONNECT</span>
@@ -481,5 +485,10 @@
 
 <script src="js/main.js"></script>
 <script src="js/v2.js"></script>
+<script src="js/bg-anim.js"></script>
+<button id="animToggle" class="anim-toggle" aria-label="Pause background animation" aria-pressed="false" title="Pause animations">
+  <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+  <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5V3z"/></svg>
+</button>
 </body>
 </html>

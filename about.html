@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0a0a09" />
+<meta name="theme-color" content="#060814" />
 <meta name="color-scheme" content="dark" />
 <title>About — Lakshmidhar N, AI &amp; Data Science Engineer</title>
 <meta name="description" content="B.Tech AI &amp; Data Science engineer at Saveetha Engineering College — career direction, skills, experience, education, and verified achievements." />
-<link rel="canonical" href="https://laksh-folio.vercel.app/about.html" />
+<link rel="canonical" href="https://folio-laksh.vercel.app/about.html" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://laksh-folio.vercel.app/about.html" />
+<meta property="og:url" content="https://folio-laksh.vercel.app/about.html" />
 <meta property="og:title" content="About — Lakshmidhar N, AI &amp; Data Science Engineer" />
 <meta property="og:description" content="B.Tech AI &amp; Data Science engineer at Saveetha Engineering College — career direction, skills, experience, education, and verified achievements." />
-<meta property="og:image" content="https://laksh-folio.vercel.app/assets/og-image.png" />
+<meta property="og:image" content="https://folio-laksh.vercel.app/assets/profile.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_US" />
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="About — Lakshmidhar N, AI &amp; Data Science Engineer" />
 <meta name="twitter:description" content="B.Tech AI &amp; Data Science engineer at Saveetha Engineering College — career direction, skills, experience, education, and verified achievements." />
-<meta name="twitter:image" content="https://laksh-folio.vercel.app/assets/og-image.png" />
+<meta name="twitter:image" content="https://folio-laksh.vercel.app/assets/profile.jpg" />
 
 <link rel="icon" href="assets/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -32,11 +32,19 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
 </head>
-<body>
+<body data-page="about">
+
+<!-- Animated background orbs (page-wide, behind everything) -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
 
 <div id="progress"></div>
 
@@ -53,12 +61,11 @@
   <div class="nav-links-inline mono" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>home</a>
     <a href="about.html"><span class="midx">02</span>about</a>
-    <a href="skills.html"><span class="midx">03</span>skills</a>
-    <a href="work.html"><span class="midx">04</span>work</a>
-    <a href="journey.html"><span class="midx">05</span>journey</a>
-    <a href="certs.html"><span class="midx">06</span>certs</a>
-    <a href="events.html"><span class="midx">07</span>events</a>
-    <a href="contact.html"><span class="midx">08</span>contact</a>
+    <a href="work.html"><span class="midx">03</span>work</a>
+    <a href="journey.html"><span class="midx">04</span>journey</a>
+    <a href="certs.html"><span class="midx">05</span>credentials</a>
+    <a href="contact.html"><span class="midx">06</span>contact</a>
+    <a href="./Resume.pdf" class="nav-resume mono" download data-cursor="GET"><span class="dl-icon" aria-hidden="true">↓</span>résumé</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false">
     MENU
@@ -69,12 +76,11 @@
   <nav class="menu-links" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>Home</a>
     <a href="about.html"><span class="midx">02</span>About</a>
-    <a href="skills.html"><span class="midx">03</span>Skills</a>
-    <a href="work.html"><span class="midx">04</span>Work</a>
-    <a href="journey.html"><span class="midx">05</span>Journey</a>
-    <a href="certs.html"><span class="midx">06</span>Certs</a>
-    <a href="events.html"><span class="midx">07</span>Events</a>
-    <a href="contact.html"><span class="midx">08</span>Contact</a>
+    <a href="work.html"><span class="midx">03</span>Work</a>
+    <a href="journey.html"><span class="midx">04</span>Journey</a>
+    <a href="certs.html"><span class="midx">05</span>Credentials</a>
+    <a href="contact.html"><span class="midx">06</span>Contact</a>
+    <a href="./Resume.pdf" class="menu-resume" download>↓ Download résumé (PDF)</a>
   </nav>
   <div class="menu-foot">
     <span>Chennai, India — GMT+5:30</span>
@@ -90,7 +96,7 @@
 </div>
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
+    <span>FARE</span><span>Retrieval-Augmented Generation</span><span>Grounded Document Q&amp;A</span><span>Vector Search &amp; Embeddings</span><span>THREX Hackathon Finalist</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>FARE</span><span>Retrieval-Augmented Generation</span><span>Grounded Document Q&amp;A</span><span>Vector Search &amp; Embeddings</span><span>THREX Hackathon Finalist</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
   </div>
 </div>
 
@@ -101,9 +107,9 @@
     <h2 class="section-title">Currently pursuing a B.Tech in AI &amp; Data Science at Saveetha Engineering College.</h2>
 
     <div class="story-block" style="margin-top:36px;">
-      <p>I got into AI &amp; Data Science because I wanted to build things that make a decision and can explain why — not just produce a number and walk away. That's the thread through everything here: a churn model that tells a business user <em>why</em> a customer is at risk, not just that they are; a resume parser that's upfront about what it can and can't infer about a person.</p>
-      <p>Alongside the ML side, I've been pulled toward full-stack engineering — because a model that only exists in a notebook doesn't help anyone. HOMIS, my hospital management system, is the clearest example: five role-scoped portals, one shared backend, real auth and audit logging, not a toy CRUD demo.</p>
-      <p>Right now I'm deepening into deep learning — PyTorch, CNNs, transfer learning — while keeping the full-stack skills sharp through new projects like the voice command model. The direction I'm heading: an engineer who can take a raw dataset all the way to a shipped, trustworthy product.</p>
+      <p>I got into AI &amp; Data Science because I wanted to build things that make a decision and can <em>explain</em> why — not just produce a number and walk away. The thread through my work is honest, grounded intelligence: systems that show their reasoning, cite their sources, and don't overclaim.</p>
+      <p>That focus is why my current work is on retrieval-augmented generation — <strong>FARE</strong> (A Faithful, Abstaining Retrieval-Augmented Generation System with Modality-Aware Hybrid Retrieval and Live Hallucination Measurement). An LLM given a stack of documents can confidently invent answers; a RAG pipeline forces it to ground every response in the exact passages it retrieved, so every answer is traceable back to its source. That principle — grounded over confident — is how I want to build.</p>
+      <p>Alongside the ML side, I've been pulled toward full-stack engineering — because a model that only exists in a notebook doesn't help anyone. I ship the interface around the model, not just the model. Right now I'm deepening into deep learning (PyTorch, CNNs, transfer learning) and heading toward: an engineer who can take a raw dataset all the way to a shipped, trustworthy product.</p>
     </div>
 
     <div class="open-to-banner">
@@ -118,6 +124,76 @@
       <a class="proof-link" href="work.html#certificates" data-cursor="VIEW">All Certifications →</a>
     </div>
 
+  </div>
+</section>
+
+<!-- SKILLS (merged from former /skills page) -->
+<section id="skills" data-rail="capability map">
+  <div class="wrap">
+    <span class="eyebrow">Capability map</span>
+    <h2 class="section-title">The stack behind the work.</h2>
+    <p style="color:var(--ink-dim); font-size:15.5px; max-width:60ch; margin:22px 0 12px; line-height:1.75;">Every one of these earned its place by being needed on something I shipped — not by appearing in a syllabus. Interface craft, model work, the data layer underneath, and the habits that keep a build moving.</p>
+
+    <div class="cred-strip" style="margin-bottom:50px;">
+      <span class="cred-chip"><span class="dot"></span>Used in production-style projects</span>
+      <span class="cred-chip"><span class="dot"></span>Backed by 17 certifications</span>
+    </div>
+
+    <div class="cap-grid" data-stagger="90">
+      <div class="cap-card">
+        <span class="cap-idx">01</span>
+        <h3>Languages</h3>
+        <p>The foundations I reach for — Python for anything with a model in it, SQL wherever the data actually lives, TypeScript when it has to ship as a product.</p>
+        <div class="cap-list">
+          <span>Python</span><span>SQL</span><span>TypeScript</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-idx">02</span>
+        <h3>AI &amp; Machine Learning</h3>
+        <p>Building, evaluating and shipping models with a bias toward explainability over leaderboard accuracy. Currently going deeper into PyTorch, CNNs and transfer learning.</p>
+        <div class="cap-list">
+          <span>scikit-learn</span><span>PyTorch</span><span>Pandas</span><span>NLP</span><span>TF-IDF</span><span>Model evaluation</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-idx">03</span>
+        <h3>Web &amp; Backend</h3>
+        <p>The half that turns a notebook into something a person can use — component-led interfaces, typed APIs, and auth that holds up under a real permission model.</p>
+        <div class="cap-list">
+          <span>React</span><span>Fastify</span><span>Streamlit</span><span>Prisma</span><span>REST APIs</span><span>JWT / RBAC</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-idx">04</span>
+        <h3>Cloud &amp; Data</h3>
+        <p>Designing schemas, writing the queries, and shaping raw tables into something a model — or a person — can actually work with.</p>
+        <div class="cap-list">
+          <span>PostgreSQL</span><span>SQLite</span><span>MongoDB</span><span>Firebase</span><span>Firestore</span><span>Redis</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-idx">05</span>
+        <h3>Workflow</h3>
+        <p>The habits that keep project work structured, reviewable and shippable rather than trapped on one machine.</p>
+        <div class="cap-list">
+          <span>Git / GitHub</span><span>Docker</span><span>Turborepo</span><span>Playwright</span><span>Agile / Scrum</span>
+        </div>
+      </div>
+
+      <div class="cap-card">
+        <span class="cap-idx">06</span>
+        <h3>Where it shows up</h3>
+        <p>Each project leans on a different slice of the map — which is the point. The stack follows the problem, not the other way round.</p>
+        <div class="cap-list">
+          <span>RAG → Python</span><span>Retrieval → Vector DB</span><span>Generation → LLM</span><span>Pipeline → Embeddings</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -142,11 +218,9 @@
       <span class="glabel mono">INDEX</span>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="skills.html">Skills</a>
       <a href="work.html">Work</a>
       <a href="journey.html">Journey</a>
-      <a href="certs.html">Certs</a>
-      <a href="events.html">Events</a>
+      <a href="certs.html">Credentials</a>
     </div>
     <div class="footer-col">
       <span class="glabel mono">CONNECT</span>
@@ -169,5 +243,10 @@
 
 <script src="js/main.js"></script>
 <script src="js/v2.js"></script>
+<script src="js/bg-anim.js"></script>
+<button id="animToggle" class="anim-toggle" aria-label="Pause background animation" aria-pressed="false" title="Pause animations">
+  <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+  <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5V3z"/></svg>
+</button>
 </body>
 </html>

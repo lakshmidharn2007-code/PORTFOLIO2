@@ -1,6 +1,6 @@
 /* ==========================================================================
    LAKSHMIDHAR N — V2 LAYER
-   Loads after style.css. Same palette (#0a0a09 / #f4f2ec / #ff9d2e).
+   Loads after style.css. Neural Dark palette (#060814 / #f1f5f9 / #7dd3fc + #a78bfa).
 
    PERFORMANCE NOTE — read before adding effects here.
    The previous revision promoted 54 elements to compositor layers (41 with
@@ -42,9 +42,9 @@
 .pillar:hover, .stat-box:hover, .quick-info-item:hover,
 .project-row:hover, .cap-card:hover, .ev-card:hover{
   transform: translateY(-5px);
-  border-color: rgba(255,157,46,.34);
+  border-color: rgba(125,211,252,.34);
   box-shadow: 0 30px 60px -18px rgba(0,0,0,.65),
-              0 0 0 1px rgba(255,157,46,.10),
+              0 0 0 1px rgba(125,211,252,.12),
               inset 0 1px 0 rgba(255,255,255,.14);
 }
 
@@ -66,7 +66,7 @@
    a hard horizontal seam across the page where the glow abruptly cuts off.
    The glow is instead scoped to the hero and scrolls with it as ordinary
    painted content — no viewport anchoring, no extra compositor layer. */
-body{ background: #0a0a09; }
+body{ background: #060814; }
 
 section, footer, .marquee-wrap{ position: relative; z-index: 1; }
 
@@ -80,8 +80,8 @@ section, footer, .marquee-wrap{ position: relative; z-index: 1; }
      and pushed documentElement.scrollWidth wider than the window */
   inset: -20% 0 0 0;
   background:
-    radial-gradient(760px 520px at 18% 12%, rgba(255,157,46,.15), transparent 62%),
-    radial-gradient(620px 460px at 88% 30%, rgba(255,157,46,.06), transparent 62%);
+    radial-gradient(760px 520px at 18% 12%, rgba(167,139,250,.14), transparent 62%),
+    radial-gradient(620px 460px at 88% 30%, rgba(167,139,250,.08), transparent 62%);
   pointer-events: none;
   z-index: -1;
 }
@@ -94,17 +94,11 @@ section, footer, .marquee-wrap{ position: relative; z-index: 1; }
    amber fill rather than mix-blend-mode:difference: a blend mode on an element
    that moves every frame makes the browser re-composite whatever is beneath
    it, and the look is indistinguishable on this palette. */
-#cursor{
-  mix-blend-mode: normal !important;
-  background: var(--signal);
-  box-shadow: 0 0 12px rgba(255,157,46,.55);
-}
-
 /* Last blend group on the page (the amber tint over the portrait). Static, so
    low risk, but repainted normally here so nothing on the page composites. */
 .hero-portrait::after{
   mix-blend-mode: normal !important;
-  background: linear-gradient(180deg, rgba(255,157,46,.10) 0%, rgba(255,157,46,.04) 50%, rgba(10,10,9,.72) 100%) !important;
+  background: linear-gradient(180deg, rgba(125,211,252,.12) 0%, rgba(125,211,252,.05) 50%, rgba(6,8,20,.72) 100%) !important;
   opacity: 1 !important;
 }
 /* ============================= INTRO SEQUENCE =========================== */
@@ -114,7 +108,7 @@ section, footer, .marquee-wrap{ position: relative; z-index: 1; }
 #intro{
   position: fixed; inset: 0;
   z-index: 10000;
-  background: #0a0a09;
+  background: #060814;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
@@ -196,7 +190,7 @@ body.intro-lock{ overflow: hidden; }
 }
 .intro-bar{
   position: absolute; left: 40px; right: 40px; bottom: 26px;
-  height: 1px; background: rgba(244,242,236,.12);
+  height: 1px; background: rgba(226,232,240,.08);
 }
 .intro-bar i{
   display: block; height: 100%; width: 0%;
@@ -209,7 +203,7 @@ body.intro-lock{ overflow: hidden; }
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
   color: var(--ink-faint);
   padding: 9px 16px;
-  border: 1px solid rgba(244,242,236,.16);
+  border: 1px solid rgba(226,232,240,.10);
   border-radius: 100px;
   opacity: 0;
   animation: introFade .6s var(--ease) 1.5s forwards;
@@ -224,7 +218,7 @@ body.intro-lock{ overflow: hidden; }
   pointer-events: none;
 }
 .intro-wipe i{
-  background: #0a0a09;
+  background: #060814;
   transform: scaleY(0);
   transform-origin: top;
 }
@@ -299,10 +293,10 @@ body.intro-lock{ overflow: hidden; }
   padding: 7px 12px;
   border-radius: 100px;
   background: rgba(244,242,236,.05);
-  border: 1px solid rgba(244,242,236,.12);
+  border: 1px solid rgba(226,232,240,.08);
   transition: color .25s, border-color .25s, transform .3s var(--spring);
 }
-.cap-card:hover .cap-list span{ border-color: rgba(255,157,46,.28); }
+.cap-card:hover .cap-list span{ border-color: rgba(125,211,252,.28); }
 .cap-list span:hover{ color: var(--signal); border-color: var(--signal); transform: translateY(-2px); }
 
 /* Marquee containment. Kept because it is correct hygiene for an animated
@@ -332,15 +326,15 @@ body.intro-lock{ overflow: hidden; }
    element forces everything below it to re-layout mid-scroll; the frost is
    free, the height animation was not. */
 nav{
-  background: rgba(10,10,9,.55);
+  background: rgba(6,8,20,.55);
   backdrop-filter: blur(22px) saturate(180%);
   -webkit-backdrop-filter: blur(22px) saturate(180%);
-  border-bottom: 1px solid rgba(244,242,236,.10);
+  border-bottom: 1px solid rgba(226,232,240,.07);
   transition: background .35s, border-color .35s;
 }
 body.scrolled nav{
   background: rgba(10,10,9,.78);
-  border-bottom-color: rgba(244,242,236,.16);
+  border-bottom-color: rgba(226,232,240,.10);
 }
 
 /* 8 nav items need tighter spacing, and the inline row is swapped for the
@@ -382,7 +376,7 @@ body.scrolled nav{
   font-size: 10.5px; letter-spacing: .14em;
   color: var(--ink-dim);
   padding: 8px 14px;
-  border: 1px solid rgba(244,242,236,.14);
+  border: 1px solid rgba(226,232,240,.09);
   border-radius: 100px;
 }
 .hero-status .hs .dot{
@@ -506,7 +500,7 @@ body.scrolled nav{
   transition: background .35s var(--ease);
 }
 .count-cell:first-child{ border-left: none; }
-.count-cell:hover{ background: rgba(255,157,46,.04); }
+.count-cell:hover{ background: rgba(125,211,252,.05); }
 .count-idx{
   display: block;
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .14em;
@@ -638,13 +632,13 @@ body.scrolled nav{
 }
 .ev-card{
   padding: 28px 26px 24px;
-  background: #101010;
-  border: 1px solid rgba(244,242,236,.10);
+  background: #0b1020;
+  border: 1px solid rgba(226,232,240,.07);
   border-radius: 16px;
   display: flex; flex-direction: column;
   transition: border-color .35s, transform .35s var(--ease);
 }
-.ev-card:hover{ border-color: rgba(255,157,46,.38); transform: translateY(-4px); }
+.ev-card:hover{ border-color: rgba(125,211,252,.38); transform: translateY(-4px); }
 .ev-badge{
   font-family: var(--mono); font-size: 9.5px; letter-spacing: .16em;
   color: var(--signal);
@@ -662,7 +656,7 @@ body.scrolled nav{
   align-self: flex-start;
   margin-top: 20px;
   background: transparent;
-  border-color: rgba(255,157,46,.35);
+  border-color: rgba(125,211,252,.35);
   box-shadow: none;
 }
 
@@ -761,15 +755,15 @@ body.scrolled nav{
 #progress{ background: var(--signal); }
 .modal-box{ background: linear-gradient(160deg, #171715, #0c0c0b); }
 .modal-backdrop{ background: rgba(6,6,5,.9); }
-#menuOverlay{ background: linear-gradient(160deg, #101010, #0a0a09); }
-#toTop{ border-radius: 50%; background: #131311; }
+#menuOverlay{ background: linear-gradient(160deg, #0b1020, #060814); }
+#toTop{ border-radius: 50%; background: #121828; }
 #toTop.show:hover{ border-color: var(--signal); }
 .footer-cta a .arrow{ transition: transform .45s var(--spring); }
 .footer-cta a:hover .arrow{ transform: translateX(14px); }
-.cert-card:hover{ border-color: rgba(255,157,46,.4); transform: translateY(-4px); }
+.cert-card:hover{ border-color: rgba(125,211,252,.40); transform: translateY(-4px); }
 .pillar:hover, .stat-box:hover, .quick-info-item:hover, .project-row:hover{
   transform: translateY(-4px);
-  border-color: rgba(255,157,46,.3);
+  border-color: rgba(125,211,252,.30);
 }
 
 /* ========================== 15. REDUCED MOTION ========================== */
@@ -797,3 +791,80 @@ body.scrolled nav{
   .hero-foot{ margin-top: 40px; }
   .ev-grid{ grid-template-columns: 1fr; }
 }
+
+
+/* ==== GLASS MARQUEE (overrides the solid #0d0d0c band above) ==== */
+.mq-band, .marquee-wrap{
+  background: rgba(255,255,255,.035) !important;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-top: 1px solid rgba(255,255,255,.08) !important;
+  border-bottom: 1px solid rgba(255,255,255,.08) !important;
+  contain: none;               /* paint containment blocks backdrop sampling */
+  box-shadow: 0 1px 0 rgba(255,255,255,.05) inset;
+}
+.mq-row{ background: transparent !important; contain: none; }
+.mq-row + .mq-row{ border-top: 1px solid rgba(255,255,255,.06) !important; }
+.mq-inner span{ color: rgba(241,245,249,.78); }
+
+/* ==== MOTION TOGGLE: pause every ambient animation, not just the orbs ==== */
+html[data-anim-paused] .bg-orbs .orb,
+html[data-anim-paused] .mq-inner,
+html[data-anim-paused] .marquee-track,
+html[data-anim-paused] .scroll-cue i,
+html[data-anim-paused] .dot{
+  animation-play-state: paused !important;
+}
+html[data-anim-paused] #cursor-trail{ display: none; }
+
+/* Glass cards need breathing room — philosophy blocks had text on the edge */
+.philo-block{ padding: 28px 30px !important; }
+@media (max-width: 720px){ .philo-block{ padding: 22px !important; } }
+
+/* ==== Particle scene canvas (js/bg-anim.js) — above orbs, below content ==== */
+#bg-canvas{
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg-orbs .orb{ opacity: .3; }   /* soften orbs so the particles read clearly */
+
+/* Full project title shown under the short "FARE" heading */
+.proj-fullname{
+  display: block;
+  margin: 6px 0 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--signal);
+  max-width: 62ch;
+}
+.wrow .proj-fullname{ margin: 4px 0 6px; font-size: 10.5px; color: var(--ink-faint); }
+
+/* Hero name must fit on phones: its width is ~8.3x its font size, so size it
+   from the viewport minus the side padding (was 511px wide on a 390px screen). */
+@media (max-width: 720px){
+  .hero-name{ font-size: calc((100vw - 56px) / 8.6) !important; }
+}
+
+/* Long email address has no spaces to wrap on — let it break on tiny screens */
+.contact-email-link{ overflow-wrap: anywhere; }
+@media (max-width: 400px){ .contact-email-link{ font-size: 20px !important; } }
+
+/* Footer had 0px side padding on phones — text ran to the screen edge */
+@media (max-width: 720px){
+  footer .wrap, .footer-grid, .sys-strip{ padding-left: 24px !important; padding-right: 24px !important; }
+}
+
+/* Timeline glass cards had no inner padding — dates touched the border */
+.jrow{ padding: 30px 32px !important; }
+@media (max-width: 720px){ .jrow{ padding: 22px 20px !important; } }
+
+/* Timeline: space between cards, and between the heading and the first card */
+.jrow + .jrow{ margin-top: 16px; }
+#path .section-title{ margin-bottom: 44px !important; }

@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0a0a09" />
+<meta name="theme-color" content="#060814" />
 <meta name="color-scheme" content="dark" />
 <title>Journey — Lakshmidhar N</title>
 <meta name="description" content="The path so far: a machine learning internship at PHP MasterMinds, and a B.Tech in AI &amp; Data Science at Saveetha Engineering College." />
-<link rel="canonical" href="https://laksh-folio.vercel.app/journey.html" />
+<link rel="canonical" href="https://folio-laksh.vercel.app/journey.html" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://laksh-folio.vercel.app/journey.html" />
+<meta property="og:url" content="https://folio-laksh.vercel.app/journey.html" />
 <meta property="og:title" content="Journey — Lakshmidhar N" />
 <meta property="og:description" content="The path so far: a machine learning internship at PHP MasterMinds, and a B.Tech in AI &amp; Data Science at Saveetha Engineering College." />
-<meta property="og:image" content="https://laksh-folio.vercel.app/assets/og-image.png" />
+<meta property="og:image" content="https://folio-laksh.vercel.app/assets/profile.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="en_US" />
@@ -23,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Journey — Lakshmidhar N" />
 <meta name="twitter:description" content="The path so far: a machine learning internship at PHP MasterMinds, and a B.Tech in AI &amp; Data Science at Saveetha Engineering College." />
-<meta name="twitter:image" content="https://laksh-folio.vercel.app/assets/og-image.png" />
+<meta name="twitter:image" content="https://folio-laksh.vercel.app/assets/profile.jpg" />
 
 <link rel="icon" href="assets/favicon.ico" sizes="any" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
@@ -32,11 +32,19 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/v2.css">
 </head>
-<body>
+<body data-page="journey">
+
+<!-- Animated background orbs (page-wide, behind everything) -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+</div>
 
 <div id="progress"></div>
 
@@ -53,12 +61,11 @@
   <div class="nav-links-inline mono" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>home</a>
     <a href="about.html"><span class="midx">02</span>about</a>
-    <a href="skills.html"><span class="midx">03</span>skills</a>
-    <a href="work.html"><span class="midx">04</span>work</a>
-    <a href="journey.html"><span class="midx">05</span>journey</a>
-    <a href="certs.html"><span class="midx">06</span>certs</a>
-    <a href="events.html"><span class="midx">07</span>events</a>
-    <a href="contact.html"><span class="midx">08</span>contact</a>
+    <a href="work.html"><span class="midx">03</span>work</a>
+    <a href="journey.html"><span class="midx">04</span>journey</a>
+    <a href="certs.html"><span class="midx">05</span>credentials</a>
+    <a href="contact.html"><span class="midx">06</span>contact</a>
+    <a href="./Resume.pdf" class="nav-resume mono" download data-cursor="GET"><span class="dl-icon" aria-hidden="true">↓</span>résumé</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-controls="menuOverlay" aria-expanded="false">
     MENU
@@ -69,12 +76,11 @@
   <nav class="menu-links" aria-label="Primary">
     <a href="index.html"><span class="midx">01</span>Home</a>
     <a href="about.html"><span class="midx">02</span>About</a>
-    <a href="skills.html"><span class="midx">03</span>Skills</a>
-    <a href="work.html"><span class="midx">04</span>Work</a>
-    <a href="journey.html"><span class="midx">05</span>Journey</a>
-    <a href="certs.html"><span class="midx">06</span>Certs</a>
-    <a href="events.html"><span class="midx">07</span>Events</a>
-    <a href="contact.html"><span class="midx">08</span>Contact</a>
+    <a href="work.html"><span class="midx">03</span>Work</a>
+    <a href="journey.html"><span class="midx">04</span>Journey</a>
+    <a href="certs.html"><span class="midx">05</span>Credentials</a>
+    <a href="contact.html"><span class="midx">06</span>Contact</a>
+    <a href="./Resume.pdf" class="menu-resume" download>↓ Download résumé (PDF)</a>
   </nav>
   <div class="menu-foot">
     <span>Chennai, India — GMT+5:30</span>
@@ -90,14 +96,14 @@
 </div>
 <div class="marquee-wrap">
   <div class="marquee-track">
-    <span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>Telecom Churn Prediction</span><span>HOMIS Hospital System</span><span>Personality Prediction AI</span><span>THREX Hackathon Finalist</span><span>Voice Command Model</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
+    <span>FARE</span><span>Retrieval-Augmented Generation</span><span>Grounded Document Q&amp;A</span><span>Vector Search &amp; Embeddings</span><span>THREX Hackathon Finalist</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span><span>FARE</span><span>Retrieval-Augmented Generation</span><span>Grounded Document Q&amp;A</span><span>Vector Search &amp; Embeddings</span><span>THREX Hackathon Finalist</span><span>B.Tech AI &amp; Data Science</span><span>8.60 CGPA</span>
   </div>
 </div>
 
 <!-- ABOUT -->
 <section id="path" data-rail="path">
   <div class="wrap">
-    <span class="eyebrow">05 — Journey</span>
+    <span class="eyebrow">04 — Journey</span>
     <h2 class="section-title">Where I've been, and what it taught me.</h2>
 
     <div class="journey">
@@ -157,6 +163,94 @@
   </div>
 </section>
 
+<!-- EVENTS (merged from former /events page) -->
+<section id="achievements" data-rail="events">
+  <div class="wrap">
+    <span class="eyebrow">Events &amp; competitions</span>
+    <h2 class="section-title">Events, hackathons, and competitions.</h2>
+    <p style="color:var(--ink-dim); font-size:15px; max-width:56ch; margin:20px 0 46px;">Five national and inter-college events — where the deadline is real, the team is new, and the thing has to work by morning.</p>
+
+    <div class="ev-grid" data-stagger="80">
+      <div class="ev-card">
+        <span class="ev-badge">01 — ACHIEVEMENT</span>
+        <h4>THREX Hackathon · National Level</h4>
+        <p>Advanced to the pre-finals. Collaborated in a team environment to solve real-world problems, showcasing innovation, problem-solving, and technical skills.</p>
+        <button class="ach-link mono" onclick="openModal('ach02')" data-cursor="VIEW">View writ →</button>
+      </div>
+
+      <div class="ev-card">
+        <span class="ev-badge">02 — PARTICIPATION</span>
+        <h4>Doctor Developer Hackathon · E-Summit 2026</h4>
+        <p>Collaborated in a team to develop innovative technology solutions, enhancing problem-solving, teamwork, and software development skills in a competitive hackathon environment.</p>
+        <button class="ach-link mono" onclick="openModal('ach01')" data-cursor="VIEW">View writ →</button>
+      </div>
+
+      <div class="ev-card">
+        <span class="ev-badge">03 — PARTICIPATION</span>
+        <h4>Byte Beat · Capture The Flag</h4>
+        <p>Solved cybersecurity challenges across cryptography, web security, reverse engineering, digital forensics, and network security at ByteBeat 2025, organised by SRM Institute of Science and Technology.</p>
+        <button class="ach-link mono" onclick="openModal('ach03')" data-cursor="VIEW">View writ →</button>
+      </div>
+
+      <div class="ev-card">
+        <span class="ev-badge">04 — PARTICIPATION</span>
+        <h4>TECHNOVIT · Prompt-a-thon</h4>
+        <p>Created effective AI prompts to solve real-world challenges at TechnoVIT'25, organised by VIT Chennai — sharpening prompt engineering, problem-solving, and generative AI application skills.</p>
+        <button class="ach-link mono" onclick="openModal('ach04')" data-cursor="VIEW">View writ →</button>
+      </div>
+
+      <div class="ev-card">
+        <span class="ev-badge">05 — RECOGNITION</span>
+        <h4>TATA Crucible Campus Quiz 2025</h4>
+        <p>Competed in a national-level quiz spanning business, technology, current affairs, and general awareness — strengthening analytical thinking and competitive aptitude.</p>
+        <button class="ach-link mono" onclick="openModal('ach05')" data-cursor="VIEW">View writ →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENT MODALS -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box" id="modalBox">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<template id="tpl-ach01">
+  <img class="m-cert-image" src="assets/certs/cert-17.png" alt="Certificate of Participation, Doctor Developer Hackathon at E-Summit 2026, issued to Lakshmidhar N by SRM Institute of Science and Technology" />
+  <h2>Doctor Developer Hackathon at E-Summit 2026</h2>
+  <span class="m-year mono">SRMIST // E-CELL · FEB 4–5, 2026</span>
+  <p class="m-desc">Collaborated in a team to develop innovative technology solutions, enhancing problem-solving, teamwork, and software development skills in a competitive hackathon environment.</p>
+</template>
+
+<template id="tpl-ach02">
+  <img class="m-cert-image" src="assets/certs/threx.png" alt="Certificate of Participation, THREX National Level Hackathon, issued to Lakshmidhar N by SRM Institute of Science and Technology" />
+  <h2>THREX Hackathon · National Level</h2>
+  <span class="m-year mono">SRMIST // FEB 1–2, 2026</span>
+  <p class="m-desc">Advanced to the pre-finals. Collaborated in a team environment to solve real-world problems, showcasing innovation, problem-solving, and technical skills.</p>
+</template>
+
+<template id="tpl-ach03">
+  <img class="m-cert-image" src="assets/certs/ctf.png" alt="Certificate of Participation, Capture the Flag Event, issued to Lakshmidhar N by SRM Institute of Science and Technology" />
+  <h2>Byte Beat · Capture The Flag</h2>
+  <span class="m-year mono">SRMIST // OCT 15, 2025</span>
+  <p class="m-desc">Participated in the Capture the Flag (CTF) event at ByteBeat 2025, organized by SRM Institute of Science and Technology. Solved cybersecurity challenges involving cryptography, web security, reverse engineering, digital forensics, and network security to strengthen practical ethical hacking and problem-solving skills.</p>
+</template>
+
+<template id="tpl-ach04">
+  <img class="m-cert-image" src="assets/certs/promptathon.jpg" alt="Certificate of Participation, Prompt-a-thon, issued to Lakshmidhar N by Vellore Institute of Technology" />
+  <h2>TECHNOVIT · Prompt-a-thon</h2>
+  <span class="m-year mono">VIT // OCT 28, 2025</span>
+  <p class="m-desc">Participated in Prompt-a-thon at TechnoVIT'25, organized by VIT Chennai, where participants created effective AI prompts to solve real-world challenges. The event enhanced prompt engineering, problem-solving, and generative AI application skills.</p>
+</template>
+
+<template id="tpl-ach05">
+  <img class="m-cert-image" src="assets/certs/cert-18.png" alt="TATA Crucible Campus Quiz 2025 certificate, issued to Lakshmidhar N" />
+  <h2>TATA Crucible Campus Quiz 2025</h2>
+  <p class="m-desc">Participated in the TATA Crucible Campus Quiz 2025, demonstrating knowledge across business, technology, current affairs, and general awareness in a national-level quiz competition. Strengthened analytical thinking, problem-solving, and competitive aptitude while engaging with participants from diverse academic backgrounds.</p>
+</template>
+
 <!-- FOOTER -->
 <footer>
   <div class="wrap">
@@ -178,11 +272,9 @@
       <span class="glabel mono">INDEX</span>
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
-      <a href="skills.html">Skills</a>
       <a href="work.html">Work</a>
       <a href="journey.html">Journey</a>
-      <a href="certs.html">Certs</a>
-      <a href="events.html">Events</a>
+      <a href="certs.html">Credentials</a>
     </div>
     <div class="footer-col">
       <span class="glabel mono">CONNECT</span>
@@ -205,5 +297,10 @@
 
 <script src="js/main.js"></script>
 <script src="js/v2.js"></script>
+<script src="js/bg-anim.js"></script>
+<button id="animToggle" class="anim-toggle" aria-label="Pause background animation" aria-pressed="false" title="Pause animations">
+  <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
+  <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5V3z"/></svg>
+</button>
 </body>
 </html>

@@ -22,7 +22,7 @@
         const p = Math.min(1, (now - start) / dur);
         n = Math.round(p * 100);
         if (preCount) preCount.textContent = String(n).padStart(3, '0');
-        if (preBar) preBar.style.width = (p * 100) + '%';
+        if (preBar) preBar.style.setProperty('--bar-w', (p * 100) + '%');
         if (p < 1) requestAnimationFrame(tick);
         else {
           setTimeout(() => {
@@ -36,39 +36,35 @@
     }
   }
 
-  /* ------------------------------------ custom cursor ------------------------------ */
+  /* ------------------------------------ cursor trail ------------------------------
+     The native cursor is kept visible. A small coloured dot lags a few frames
+     behind it as a subtle trail — scales up on interactive elements. Nothing
+     is hidden, so the page still works for every input device. */
   if (fineHover && !reduceMotion) {
-    const cursor = document.createElement('div');
-    cursor.id = 'cursor';
-    cursor.innerHTML = '<span class="cursor-label"></span>';
-    document.body.appendChild(cursor);
-    document.body.classList.add('has-cursor');
+    const trail = document.createElement('div');
+    trail.id = 'cursor-trail';
+    trail.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(trail);
 
-    let mx = -100, my = -100, cx = -100, cy = -100;
-    document.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+    let mx = -100, my = -100, tx = -100, ty = -100, visible = false;
+    document.addEventListener('mousemove', (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!visible) { trail.classList.add('ready'); visible = true; }
+    });
+    document.addEventListener('mouseleave', () => { trail.classList.remove('ready'); visible = false; });
+    document.addEventListener('mouseenter', () => { if (mx > -50) { trail.classList.add('ready'); visible = true; } });
+
     function raf() {
-      cx += (mx - cx) * 0.18;
-      cy += (my - cy) * 0.18;
-      cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+      tx += (mx - tx) * 0.22;
+      ty += (my - ty) * 0.22;
+      trail.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
 
-    const labelEl = cursor.querySelector('.cursor-label');
-    document.querySelectorAll('[data-cursor]').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        cursor.classList.add('big');
-        labelEl.textContent = el.getAttribute('data-cursor') || '';
-      });
-      el.addEventListener('mouseleave', () => {
-        cursor.classList.remove('big');
-        labelEl.textContent = '';
-      });
-    });
-    document.querySelectorAll('a, button').forEach(el => {
-      if (el.hasAttribute('data-cursor')) return;
-      el.addEventListener('mouseenter', () => cursor.classList.add('big'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+    document.querySelectorAll('a, button, [data-cursor], input, textarea, select').forEach(el => {
+      el.addEventListener('mouseenter', () => trail.classList.add('on'));
+      el.addEventListener('mouseleave', () => trail.classList.remove('on'));
     });
   }
 
@@ -365,4 +361,31 @@
     tickClock();
     setInterval(tickClock, 1000);
   }
+
+  /* ---------------------------------------- animation pause/play toggle ----- */
+  /* The button sits after the <script> tags in the HTML, so wait for the
+     full DOM before looking it up (looking it up immediately returned null). */
+  const initAnimToggle = () => {
+    const btn = document.getElementById('animToggle');
+    if (!btn) return;
+    const KEY = 'ln_anim_paused';
+    const apply = (paused) => {
+      document.documentElement.toggleAttribute('data-anim-paused', paused);
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
+      btn.setAttribute('title', paused ? 'Play animations' : 'Pause animations');
+    };
+    let paused = false;
+    try { paused = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    // Honour reduced-motion as the default
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) paused = true;
+    apply(paused);
+    btn.addEventListener('click', () => {
+      paused = !paused;
+      apply(paused);
+      try { localStorage.setItem(KEY, paused ? '1' : '0'); } catch (e) {}
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAnimToggle);
+  else initAnimToggle();
 })();

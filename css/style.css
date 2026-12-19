@@ -1,24 +1,33 @@
 /* ==========================================================================
-   LAKSHMIDHAR N — Editorial rebuild
-   Palette:  #0a0a09 bg · #f4f2ec ink · #ff9d2e signal (amber, from the
-             churn-prediction risk gauge — not a generic accent)
-   Type:     Bricolage Grotesque (display) · Inter (body) · JetBrains Mono (data)
+   LAKSHMIDHAR N — Neural Dark (AI/ML Portfolio)
+   Palette:  #060814 deep-midnight bg · #f1f5f9 warm-white ink
+             · #7dd3fc sky-cyan signal (primary) · #a78bfa violet accent
+   Type:     Space Grotesk (display) · Inter (body) · JetBrains Mono (data)
+   Mood:     Grounded intelligence — premium, calm, technical, unmistakably AI
    ========================================================================== */
 
 :root{
-  --bg:        #0a0a09;
-  --bg-raise:  #131311;
-  --ink:       #f4f2ec;
-  --ink-dim:   #9c9a91;
-  --ink-faint: #55534c;
-  --line:      rgba(244,242,236,.14);
-  --line-strong: rgba(244,242,236,.26);
+  --bg:        #060814;
+  --bg-raise:  #0d1120;
+  --bg-card:   #121828;
+  --ink:       #f1f5f9;
+  --ink-dim:   #94a3b8;
+  --ink-faint: #64748b;
+  --line:      rgba(226,232,240,.09);
+  --line-strong: rgba(226,232,240,.15);
 
-  --signal:     #ff9d2e;
-  --signal-ink: #140b02;
-  --signal-dim: rgba(255,157,46,.13);
+  /* Dual-accent system: cyan reads as data/signal, violet reads as intelligence/neural */
+  --signal:     #7dd3fc;   /* sky-300 — primary accent */
+  --signal-ink: #061018;
+  --signal-dim: rgba(125,211,252,.13);
+  --accent:     #a78bfa;   /* violet-400 — secondary accent */
+  --accent-dim: rgba(167,139,250,.14);
 
-  --display: 'Bricolage Grotesque', 'Inter', sans-serif;
+  /* Signature gradient — cyan to violet. Used sparingly on key moments. */
+  --grad-neural: linear-gradient(135deg, #7dd3fc 0%, #a78bfa 100%);
+  --grad-neural-soft: linear-gradient(135deg, rgba(125,211,252,.18) 0%, rgba(167,139,250,.14) 100%);
+
+  --display: 'Space Grotesk', 'Inter', sans-serif;
   --body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --mono:    'JetBrains Mono', 'SF Mono', Consolas, monospace;
 
@@ -27,9 +36,9 @@
   --spring: cubic-bezier(.34,1.56,.64,1);
   --nav-h: 88px;
 
-  /* iOS-style glass tokens */
-  --glass-bg:     linear-gradient(150deg, rgba(244,242,236,.075), rgba(244,242,236,.018));
-  --glass-border: rgba(244,242,236,.14);
+  /* Elevated glass tokens */
+  --glass-bg:     linear-gradient(150deg, rgba(226,232,240,.06), rgba(226,232,240,.014));
+  --glass-border: rgba(226,232,240,.09);
   --glass-blur:   blur(22px) saturate(170%);
   --glass-shadow: 0 18px 40px -12px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.10), inset 0 -1px 0 rgba(0,0,0,.25);
   --radius: 22px;
@@ -57,6 +66,27 @@ input, textarea{ font: inherit; color: inherit; }
 
 ::selection{ background: var(--signal); color: var(--signal-ink); }
 
+.skip-link{
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  z-index: 10001;
+  padding: 12px 20px;
+  background: var(--signal);
+  color: var(--signal-ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .06em;
+  border-radius: 0 0 10px 10px;
+  text-decoration: none;
+  transition: top .2s;
+}
+.skip-link:focus{
+  top: 0;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 :focus-visible{ outline: 2px solid var(--signal); outline-offset: 3px; }
 
 .mono{ font-family: var(--mono); }
@@ -67,47 +97,40 @@ input, textarea{ font: inherit; color: inherit; }
 ::-webkit-scrollbar-thumb{ background: var(--bg-raise); border-radius: 10px; border: 2px solid var(--bg); }
 ::-webkit-scrollbar-thumb:hover{ background: var(--line-strong); }
 
-/* ------------------------------- custom cursor ---------------------------- */
-/* body only goes cursor:none once JS confirms it initialized the dot —
-   this way if JS fails to run, the native cursor is never hidden. */
-body.has-cursor{ cursor: none; }
-body.has-cursor a, body.has-cursor button{ cursor: none; }
-
-#cursor{
+/* ------------------------------- cursor trail ----------------------------- */
+/* Native OS cursor stays visible. A small signal-coloured dot lags behind it
+   as a subtle trail; grows on interactive elements. If JS doesn't run, there
+   is simply no trail and the page is indistinguishable from a normal site. */
+#cursor-trail{
   position: fixed;
-  top:0; left:0;
-  width: 10px; height: 10px;
-  margin: -5px 0 0 -5px;
+  top: 0; left: 0;
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
   border-radius: 50%;
-  background: var(--ink);
-  mix-blend-mode: difference;
+  background: var(--signal);
+  box-shadow: 0 0 10px rgba(125,211,252,.45);
+  opacity: 0;
   pointer-events: none;
   z-index: 10000;
-  transform: translate3d(-100px,-100px,0) scale(1);
-  transition: width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background .25s;
+  transform: translate3d(-100px,-100px,0);
+  transition: width .2s var(--ease), height .2s var(--ease),
+              margin .2s var(--ease), opacity .25s var(--ease),
+              background .2s;
   will-change: transform;
 }
-#cursor.big{
-  width: 48px; height: 48px;
-  margin: -24px 0 0 -24px;
+#cursor-trail.ready{ opacity: .55; }
+#cursor-trail.on{
+  width: 28px; height: 28px;
+  margin: -14px 0 0 -14px;
+  opacity: .35;
   background: var(--signal);
-  mix-blend-mode: normal;
 }
-#cursor .cursor-label{
-  position:absolute; inset:0;
-  display:flex; align-items:center; justify-content:center;
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .06em;
-  color: var(--signal-ink);
-  opacity:0;
-  transition: opacity .2s;
-}
-#cursor.big .cursor-label{ opacity:1; }
 
 @media (hover:none), (pointer:coarse){
-  #cursor{ display:none; }
-  body.has-cursor{ cursor: auto; }
+  #cursor-trail{ display: none; }
+}
+@media (prefers-reduced-motion: reduce){
+  #cursor-trail{ display: none; }
 }
 
 /* -------------------------------- noise overlay --------------------------- */
@@ -150,8 +173,10 @@ body.has-cursor a, body.has-cursor button{ cursor: none; }
 }
 .pre-bar{ width:100%; height:1px; background: var(--line); margin-top: 18px; position:relative; overflow:hidden; }
 .pre-bar::after{
-  content:""; position:absolute; left:0; top:0; bottom:0; width:0%;
+  content:""; position:absolute; left:0; top:0; bottom:0;
+  width: var(--bar-w, 0%);
   background: var(--signal);
+  transition: width .08s linear;
 }
 
 /* ----------------------------------- layout ------------------------------- */
@@ -199,7 +224,7 @@ nav{
   background: rgba(10,10,9,.45);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid rgba(244,242,236,.10);
+  border-bottom: 1px solid rgba(226,232,240,.07);
 }
 .nav-logo{
   font-family: var(--display);
@@ -242,7 +267,7 @@ nav{
 #menuOverlay{
   position: fixed; inset:0;
   z-index: 650;
-  background: linear-gradient(160deg, rgba(10,10,9,.94), rgba(19,19,17,.94));
+  background: linear-gradient(160deg, rgba(10,10,9,.94), rgba(18,24,40,.94));
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
   display:flex; flex-direction:column;
@@ -340,7 +365,7 @@ nav{
   box-shadow: 0 8px 22px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.4);
 }
 .btn-primary:hover{
-  background: linear-gradient(135deg, var(--signal), #ffb35c);
+  background: linear-gradient(135deg, var(--signal), #a78bfa);
   border-color: var(--signal);
   color: var(--signal-ink);
   transform: translateY(-2px);
@@ -356,7 +381,7 @@ nav{
 .btn-ghost:hover{
   border-color: var(--signal);
   color: var(--signal);
-  background: linear-gradient(135deg, rgba(255,157,46,.16), rgba(255,157,46,.03));
+  background: linear-gradient(135deg, rgba(167,139,250,.14), rgba(125,211,252,.03));
   transform: translateY(-2px);
 }
 .btn-row{ display:flex; gap:14px; flex-wrap:wrap; margin-top: 40px; }
@@ -382,7 +407,7 @@ nav{
   font-size: 10.5px;
   letter-spacing: .09em;
   color: var(--ink-dim);
-  border: 1px solid rgba(244,242,236,.16);
+  border: 1px solid rgba(226,232,240,.10);
   border-radius: 100px;
   padding: 6px 12px;
   background: linear-gradient(135deg, rgba(244,242,236,.07), rgba(244,242,236,.015));
@@ -429,7 +454,7 @@ nav{
   aspect-ratio: 4/5;
   overflow:hidden;
   background: var(--bg-raise);
-  border: 1px solid rgba(244,242,236,.14);
+  border: 1px solid rgba(226,232,240,.09);
   border-radius: 22px;
   box-shadow: 0 20px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(244,242,236,.08);
 }
@@ -442,8 +467,8 @@ nav{
 .hero-portrait::after{
   content:"";
   position:absolute; inset:0;
-  background: linear-gradient(180deg, rgba(255,157,46,0) 55%, rgba(10,10,9,.7) 100%),
-              linear-gradient(0deg, rgba(255,157,46,.16), rgba(255,157,46,.16));
+  background: linear-gradient(180deg, rgba(125,211,252,0) 55%, rgba(6,8,20,.72) 100%),
+              linear-gradient(0deg, rgba(167,139,250,.14), rgba(167,139,250,.14));
   mix-blend-mode: multiply;
   opacity: .85;
 }
@@ -469,21 +494,21 @@ nav{
   flex-shrink: 0;
   display:flex; align-items:center; justify-content:center;
   border-radius: 50%;
-  background: linear-gradient(135deg, rgba(244,242,236,.10), rgba(244,242,236,.025));
-  border: 1px solid rgba(244,242,236,.16);
+  background: linear-gradient(135deg, rgba(226,232,240,.07), rgba(244,242,236,.025));
+  border: 1px solid rgba(226,232,240,.10);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: 0 8px 20px rgba(0,0,0,.3), inset 0 1px 0 rgba(244,242,236,.10);
+  box-shadow: 0 8px 20px rgba(0,0,0,.3), inset 0 1px 0 rgba(226,232,240,.07);
   color: var(--ink-dim);
   transition: color .2s, border-color .2s, transform .2s, background .2s, box-shadow .2s;
 }
 .icon-btn svg{ width: 18px; height: 18px; fill: currentColor; display:block; }
 .icon-btn:hover{
   color: var(--signal);
-  border-color: rgba(255,157,46,.5);
-  background: linear-gradient(135deg, rgba(255,157,46,.18), rgba(255,157,46,.04));
+  border-color: rgba(125,211,252,.50);
+  background: linear-gradient(135deg, rgba(167,139,250,.18), rgba(125,211,252,.05));
   transform: translateY(-3px);
-  box-shadow: 0 12px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(244,242,236,.12);
+  box-shadow: 0 12px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(226,232,240,.08);
 }
 .icon-row.small .icon-btn{ width: 36px; height: 36px; }
 .icon-row.small .icon-btn svg{ width: 15px; height: 15px; }
@@ -499,13 +524,13 @@ nav{
   padding: 30px 28px;
   border-radius: 20px;
   background: linear-gradient(150deg, rgba(244,242,236,.06), rgba(244,242,236,.015));
-  border: 1px solid rgba(244,242,236,.12);
+  border: 1px solid rgba(226,232,240,.08);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   box-shadow: 0 12px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(244,242,236,.07);
   transition: transform .25s var(--ease), border-color .25s;
 }
-.pillar:hover{ transform: translateY(-4px); border-color: rgba(255,157,46,.3); }
+.pillar:hover{ transform: translateY(-4px); border-color: rgba(125,211,252,.30); }
 .pillar .eyebrow{ margin-bottom: 26px; }
 .pillar h3{
   font-family: var(--display);
@@ -526,13 +551,13 @@ nav{
   padding: 26px 22px;
   border-radius: 18px;
   background: linear-gradient(150deg, rgba(244,242,236,.06), rgba(244,242,236,.015));
-  border: 1px solid rgba(244,242,236,.12);
+  border: 1px solid rgba(226,232,240,.08);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   box-shadow: 0 12px 28px rgba(0,0,0,.24), inset 0 1px 0 rgba(244,242,236,.07);
   transition: transform .25s var(--ease), border-color .25s;
 }
-.stat-box:hover{ transform: translateY(-4px); border-color: rgba(255,157,46,.3); }
+.stat-box:hover{ transform: translateY(-4px); border-color: rgba(125,211,252,.30); }
 .stat-num{
   display:block;
   font-family: var(--display);
@@ -611,8 +636,8 @@ nav{
   letter-spacing: .05em;
   color: var(--ink);
   border-radius: 100px;
-  background: linear-gradient(135deg, rgba(255,157,46,.16), rgba(255,157,46,.04));
-  border: 1px solid rgba(255,157,46,.4);
+  background: linear-gradient(135deg, rgba(167,139,250,.14), rgba(125,211,252,.05));
+  border: 1px solid rgba(125,211,252,.40);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   box-shadow: 0 8px 20px rgba(0,0,0,.25), inset 0 1px 0 rgba(244,242,236,.08);
@@ -620,7 +645,7 @@ nav{
 }
 .ach-link:hover{
   color: var(--signal-ink);
-  background: linear-gradient(135deg, var(--signal), #ffb35c);
+  background: linear-gradient(135deg, var(--signal), #a78bfa);
   border-color: var(--signal);
   transform: translateY(-2px);
 }
@@ -641,7 +666,7 @@ nav{
   box-shadow: 0 14px 34px rgba(0,0,0,.26), inset 0 1px 0 rgba(244,242,236,.06);
   transition: border-color .25s, transform .25s var(--ease);
 }
-.project-row:hover{ border-color: rgba(255,157,46,.3); transform: translateY(-3px); }
+.project-row:hover{ border-color: rgba(125,211,252,.30); transform: translateY(-3px); }
 .proj-id{ font-family: var(--mono); font-size: 12px; color: var(--ink-faint); }
 .proj-main h3{
   font-family: var(--display);
@@ -655,7 +680,7 @@ nav{
   font-family: var(--mono);
   font-size: 11px;
   color: var(--signal);
-  border: 1px solid rgba(255,157,46,.35);
+  border: 1px solid rgba(125,211,252,.35);
   padding: 4px 9px;
 }
 .proj-main p{ color: var(--ink-dim); font-size: 14px; line-height: 1.7; max-width: 640px; }
@@ -665,7 +690,7 @@ nav{
 
 .proj-visual{
   aspect-ratio: 4/3;
-  border: 1px solid rgba(244,242,236,.12);
+  border: 1px solid rgba(226,232,240,.08);
   border-radius: 14px;
   background: rgba(244,242,236,.03);
   position: relative;
@@ -705,7 +730,7 @@ nav{
   background: linear-gradient(160deg, rgba(19,19,17,.85), rgba(10,10,9,.9));
   backdrop-filter: blur(30px) saturate(160%);
   -webkit-backdrop-filter: blur(30px) saturate(160%);
-  border: 1px solid rgba(244,242,236,.14);
+  border: 1px solid rgba(226,232,240,.09);
   border-radius: 24px;
   box-shadow: 0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(244,242,236,.08);
   padding: 48px;
@@ -719,7 +744,7 @@ nav{
   display:flex; align-items:center; justify-content:center;
   border-radius: 50%;
   background: rgba(244,242,236,.06);
-  border: 1px solid rgba(244,242,236,.16);
+  border: 1px solid rgba(226,232,240,.10);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--ink-dim);
@@ -780,7 +805,7 @@ nav{
   flex: 0 0 250px; width: 250px;
   margin:0; padding:0; text-align:left;
   background: linear-gradient(150deg, rgba(244,242,236,.05), rgba(244,242,236,.012));
-  border: 1px solid rgba(244,242,236,.12);
+  border: 1px solid rgba(226,232,240,.08);
   border-radius: 18px;
   backdrop-filter: blur(16px) saturate(150%);
   -webkit-backdrop-filter: blur(16px) saturate(150%);
@@ -793,7 +818,7 @@ nav{
 .cert-card:hover{ border-color: var(--signal); transform: translateY(-3px); }
 .cert-card:hover .cert-thumb img{ transform: scale(1.04); }
 .cert-thumb{ display:block; aspect-ratio:4/3; overflow:hidden; background:rgba(0,0,0,.2); border-bottom:1px solid rgba(244,242,236,.1); }
-.cert-thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; transition: transform .4s var(--ease); }
+.cert-thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; border-radius: inherit; transition: transform .4s var(--ease); }
 .cert-body{ display:flex; flex-direction:column; gap:5px; padding: 16px 16px 18px; }
 .cert-issuer{ font-size:10px; letter-spacing:.08em; color: var(--signal); }
 .cert-title{ font-family: var(--display); font-size: 14.5px; font-weight:700; line-height:1.35; color: var(--ink); }
@@ -840,7 +865,7 @@ nav{
 #contactForm input, #contactForm textarea{
   width:100%;
   background: linear-gradient(135deg, rgba(244,242,236,.06), rgba(244,242,236,.015));
-  border: 1px solid rgba(244,242,236,.16);
+  border: 1px solid rgba(226,232,240,.10);
   border-radius: 14px;
   backdrop-filter: blur(14px) saturate(150%);
   -webkit-backdrop-filter: blur(14px) saturate(150%);
@@ -851,7 +876,7 @@ nav{
   transition: border-color .2s, box-shadow .2s;
 }
 #contactForm input::placeholder, #contactForm textarea::placeholder{ color: var(--ink-faint); }
-#contactForm input:focus, #contactForm textarea:focus{ outline:none; border-color: var(--signal); box-shadow: 0 0 0 3px rgba(255,157,46,.15); }
+#contactForm input:focus, #contactForm textarea:focus{ outline:none; border-color: var(--signal); box-shadow: 0 0 0 3px rgba(125,211,252,.15); }
 #contactForm .form-note{ font-size: 12.5px; color: var(--signal); font-family: var(--mono); min-height:1.2em; }
 #contactForm button{ align-self:flex-start; }
 
@@ -923,7 +948,7 @@ footer{ border-top: 1px solid var(--line); position:relative; z-index:1; padding
   padding: 9px 14px;
   border-radius: 100px;
   background: linear-gradient(135deg, rgba(244,242,236,.07), rgba(244,242,236,.015));
-  border: 1px solid rgba(244,242,236,.14);
+  border: 1px solid rgba(226,232,240,.09);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -939,8 +964,8 @@ footer{ border-top: 1px solid var(--line); position:relative; z-index:1; padding
   align-items:flex-start;
   padding: 34px 32px;
   border-radius: 20px;
-  background: linear-gradient(150deg, rgba(255,157,46,.08), rgba(255,157,46,.015));
-  border: 1px solid rgba(255,157,46,.25);
+  background: linear-gradient(150deg, rgba(125,211,252,.08), rgba(167,139,250,.04));
+  border: 1px solid rgba(125,211,252,.25);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   box-shadow: 0 14px 34px rgba(0,0,0,.26), inset 0 1px 0 rgba(244,242,236,.06);
@@ -973,7 +998,7 @@ footer{ border-top: 1px solid var(--line); position:relative; z-index:1; padding
 .featured-eyebrow{ font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--signal); margin-bottom:14px; }
 .featured-card h3{ font-family:var(--display); font-weight:700; font-size:clamp(22px,2.6vw,32px); margin-bottom:14px; letter-spacing:-.01em; }
 .featured-card p{ color:var(--ink-dim); font-size:14.5px; line-height:1.7; max-width:520px; }
-.featured-visual{ aspect-ratio:4/3; border-radius:16px; border:1px solid rgba(244,242,236,.12); background:rgba(244,242,236,.03); overflow:hidden; }
+.featured-visual{ aspect-ratio:4/3; border-radius:16px; border:1px solid rgba(226,232,240,.08); background:rgba(244,242,236,.03); overflow:hidden; }
 .featured-visual svg{ width:100%; height:100%; display:block; }
 
 /* ------------------------------------------------- quick info panel ------------------------------------------ */
@@ -1036,7 +1061,7 @@ footer{ border-top: 1px solid var(--line); position:relative; z-index:1; padding
   padding: 11px 18px;
   border-radius: 100px;
   background: linear-gradient(135deg, rgba(244,242,236,.08), rgba(244,242,236,.02));
-  border: 1px solid rgba(244,242,236,.16);
+  border: 1px solid rgba(226,232,240,.10);
   backdrop-filter: blur(12px) saturate(150%);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
   transition: border-color .18s, color .18s, transform .18s;
@@ -1086,8 +1111,8 @@ footer{ border-top: 1px solid var(--line); position:relative; z-index:1; padding
   padding: 20px 26px;
   border-radius: 16px;
   margin-top: 26px;
-  background: linear-gradient(135deg, rgba(255,157,46,.08), rgba(255,157,46,.015));
-  border: 1px solid rgba(255,157,46,.22);
+  background: linear-gradient(135deg, rgba(125,211,252,.08), rgba(167,139,250,.04));
+  border: 1px solid rgba(125,211,252,.22);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -1100,8 +1125,7 @@ footer{ border-top: 1px solid var(--line); position:relative; z-index:1; padding
   html{ scroll-behavior:auto; }
   *, *::before, *::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
   .reveal{ opacity:1; transform:none; }
-  #cursor{ display:none; }
-  body.has-cursor{ cursor:auto; }
+  #cursor-trail{ display:none; }
 }
 
 /* ---------------------------------------------------- responsive --------------------------------------- */
@@ -1148,4 +1172,594 @@ footer{ border-top: 1px solid var(--line); position:relative; z-index:1; padding
   .footer-cta a{ gap: 10px; }
   .quick-info{ grid-template-columns: 1fr; }
   .cred-strip{ gap:8px; }
+}
+/* ==========================================================================
+   NEURAL-DARK ENHANCEMENTS — premium touches layered on top of base styles.
+   Added after the main stylesheet so these rules win on cascade.
+   ========================================================================== */
+
+/* Ambient dot grid — barely-there data-field texture. 
+   Painted as a fixed background layer so it doesn't scroll-jank. */
+body::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(125,211,252,.06) 1px, transparent 0);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* Aurora bloom — soft cyan→violet glow behind the hero.
+   Single fixed element, static, so no per-frame cost. */
+body::after{
+  content: "";
+  position: fixed;
+  top: -20vh; left: 50%;
+  transform: translateX(-50%);
+  width: 120vw; height: 90vh;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 60% at 30% 40%, rgba(125,211,252,.08), transparent 70%),
+    radial-gradient(ellipse 45% 55% at 70% 50%, rgba(167,139,250,.07), transparent 70%);
+  filter: blur(40px);
+}
+
+/* Gradient signature line — small utility used above key section titles */
+.neural-rule{
+  display: inline-block;
+  width: 56px;
+  height: 2px;
+  background: var(--grad-neural);
+  border-radius: 2px;
+  margin-bottom: 14px;
+  vertical-align: middle;
+}
+
+/* Refined focus ring — gradient outline on tab */
+:focus-visible{
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--bg),
+    0 0 0 4px var(--signal);
+  border-radius: 6px;
+}
+
+/* Premium primary button — subtle gradient border with cyan→violet shimmer on hover */
+.btn.btn-primary{
+  position: relative;
+  background: linear-gradient(135deg, var(--signal) 0%, #8dd8fc 100%);
+  color: var(--signal-ink);
+  isolation: isolate;
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease), background .3s var(--ease);
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset,
+              0 10px 24px -14px rgba(125,211,252,.55);
+}
+.btn.btn-primary:hover{
+  background: var(--grad-neural);
+  transform: translateY(-1px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset,
+              0 14px 32px -12px rgba(125,211,252,.55),
+              0 6px 20px -10px rgba(167,139,250,.5);
+}
+
+/* Ghost button polish — gradient border on hover */
+.btn.btn-ghost{
+  position: relative;
+  transition: color .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+}
+.btn.btn-ghost:hover{
+  color: var(--ink);
+  border-color: transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--grad-neural) border-box;
+  border: 1px solid transparent;
+}
+
+/* Signal text — the gradient treatment for hero word or stat callout */
+.text-neural{
+  background: var(--grad-neural);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+          color: transparent;
+}
+
+/* Card gradient-border hover for project rows, pillars, stat boxes */
+.project-row, .pillar, .stat-box, .cap-card, .cs-block{
+  position: relative;
+  transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.project-row:hover, .pillar:hover, .stat-box:hover{
+  box-shadow: 0 14px 38px -18px rgba(125,211,252,.35),
+              0 4px 12px -6px rgba(167,139,250,.22);
+}
+
+/* Section label underline using the neural gradient */
+.eyebrow{
+  position: relative;
+  padding-left: 22px;
+}
+.eyebrow::before{
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  width: 14px; height: 2px;
+  transform: translateY(-50%);
+  background: var(--grad-neural);
+  border-radius: 2px;
+}
+
+/* Hero portrait — replace amber tint with neural gradient tint */
+.hero-portrait{
+  position: relative;
+}
+.hero-portrait img{
+  filter: saturate(.95) contrast(1.02);
+}
+
+/* Scrollbar — cool slate instead of system default */
+@media (hover: hover){
+  html{ scrollbar-color: #1e293b transparent; scrollbar-width: thin; }
+  ::-webkit-scrollbar{ width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb{
+    background: linear-gradient(180deg, #1e293b, #334155);
+    border-radius: 10px;
+    border: 2px solid var(--bg);
+  }
+  ::-webkit-scrollbar-thumb:hover{
+    background: linear-gradient(180deg, #334155, #475569);
+  }
+  ::-webkit-scrollbar-track{ background: transparent; }
+}
+
+/* Reduced motion — kill the aurora and dot field for CLS/AX */
+@media (prefers-reduced-motion: reduce){
+  body::before, body::after{ display: none; }
+}
+
+/* ==========================================================================
+   GLASSMORPHISM + ANIMATED BACKGROUND ORBS
+   This block overrides earlier card/nav rules. Loaded last so cascade wins.
+   Design intent: deep-midnight bg + 4 colored orbs drifting behind +
+   frosted-glass surfaces for every card, nav, button, input, modal.
+   ========================================================================== */
+
+/* Kill the earlier dot-grid + aurora (replaced by animated orbs below) */
+body::before, body::after{ display: none !important; }
+
+/* ---- Animated background orbs ---- */
+.bg-orbs{
+  position: fixed;
+  inset: 0;
+  z-index: 0;  /* just above body bg, below content */
+  pointer-events: none;
+  overflow: hidden;
+  /* saturated enough to show through the glass but muted so text stays readable */
+}
+.bg-orbs .orb{
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px) saturate(140%);
+  opacity: .42;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+.bg-orbs .orb-1{
+  background: radial-gradient(circle at 30% 30%, #7dd3fc, transparent 70%);
+  top: -12vh; left: -10vw;
+  width: 52vw; height: 52vw;
+  animation: orb-float-1 32s ease-in-out infinite;
+}
+.bg-orbs .orb-2{
+  background: radial-gradient(circle at 60% 40%, #a78bfa, transparent 70%);
+  top: 18vh; right: -12vw;
+  width: 46vw; height: 46vw;
+  animation: orb-float-2 40s ease-in-out infinite;
+}
+.bg-orbs .orb-3{
+  background: radial-gradient(circle at 50% 50%, #38bdf8, transparent 70%);
+  bottom: -14vh; left: 22vw;
+  width: 40vw; height: 40vw;
+  animation: orb-float-3 36s ease-in-out infinite;
+  opacity: .32;
+}
+.bg-orbs .orb-4{
+  background: radial-gradient(circle at 40% 60%, #8b5cf6, transparent 70%);
+  bottom: 24vh; right: 14vw;
+  width: 36vw; height: 36vw;
+  animation: orb-float-4 44s ease-in-out infinite;
+  opacity: .34;
+}
+@keyframes orb-float-1{
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  33%     { transform: translate3d(14vw, 18vh, 0) scale(1.1); }
+  66%     { transform: translate3d(5vw, 10vh, 0) scale(.95); }
+}
+@keyframes orb-float-2{
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50%     { transform: translate3d(-20vw, 16vh, 0) scale(1.15); }
+}
+@keyframes orb-float-3{
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  40%     { transform: translate3d(10vw, -15vh, 0) scale(1.1); }
+  70%     { transform: translate3d(-6vw, -6vh, 0) scale(.9); }
+}
+@keyframes orb-float-4{
+  0%,100% { transform: translate3d(0,0,0) scale(1); }
+  50%     { transform: translate3d(-15vw, -18vh, 0) scale(1.2); }
+}
+/* Noise overlay already exists; keep it on top of orbs for grain */
+.noise{ z-index: 1; opacity: .028; }
+
+/* Orbs sit at z-index 0 as position:fixed; put real content layers above
+   with z-index:1. Do NOT touch nav/#menuOverlay/#preloader/#intro — they
+   already have correct fixed positioning and their own high z-indexes
+   (overriding their position:fixed was the bug that collapsed the menu
+   overlay into document flow and pushed the hero way down). */
+main, section, footer, .wrap{
+  position: relative;
+  z-index: 1;
+}
+
+/* ================ GLASS TOKENS ================ */
+:root{
+  --glass:        rgba(255,255,255,.035);
+  --glass-strong: rgba(255,255,255,.06);
+  --glass-brd:    rgba(255,255,255,.08);
+  --glass-brd-hv: rgba(125,211,252,.35);
+  --blur:         blur(22px) saturate(160%);
+  --blur-strong:  blur(28px) saturate(170%);
+}
+
+/* ---- Navbar glass ---- */
+nav{
+  background: rgba(6,8,20,.42) !important;
+  backdrop-filter: var(--blur-strong);
+  -webkit-backdrop-filter: var(--blur-strong);
+  border-bottom: 1px solid var(--glass-brd) !important;
+}
+body.scrolled nav{
+  background: rgba(6,8,20,.65) !important;
+}
+
+/* ---- Project rows / pillars / stat boxes — glass cards ---- */
+.project-row,
+.pillar,
+.stat-box,
+.cap-card,
+.ev-card,
+.building-card,
+.cert-card,
+.cs-block,
+.philo-block,
+.jrow{
+  background: var(--glass) !important;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-brd) !important;
+  border-radius: 20px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.05) inset,
+    0 8px 32px -12px rgba(0,0,0,.45);
+  transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+}
+.project-row:hover,
+.pillar:hover,
+.stat-box:hover,
+.cap-card:hover,
+.ev-card:hover,
+.cert-card:hover,
+.cs-block:hover{
+  background: var(--glass-strong) !important;
+  border-color: var(--glass-brd-hv) !important;
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.08) inset,
+    0 20px 60px -24px rgba(125,211,252,.4),
+    0 8px 24px -10px rgba(167,139,250,.28);
+}
+
+/* ---- Project visual panel ---- */
+.proj-visual{
+  background: var(--glass) !important;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-brd) !important;
+  border-radius: 16px;
+}
+
+/* ---- Button system ---- */
+.btn{
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 100px;
+  transition: all .3s var(--ease);
+}
+.btn.btn-ghost{
+  background: rgba(255,255,255,.04) !important;
+  border: 1px solid var(--glass-brd) !important;
+  color: var(--ink);
+}
+.btn.btn-ghost:hover{
+  background: rgba(255,255,255,.08) !important;
+  border-color: transparent !important;
+  background:
+    linear-gradient(rgba(6,8,20,.9), rgba(6,8,20,.9)) padding-box,
+    var(--grad-neural) border-box !important;
+  border: 1px solid transparent !important;
+}
+/* Primary stays as the gradient we already defined */
+
+/* ---- Hero portrait glass frame ---- */
+.hero-portrait{
+  background: var(--glass) !important;
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-brd) !important;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.08) inset,
+    0 24px 60px -24px rgba(125,211,252,.25),
+    0 12px 36px -16px rgba(167,139,250,.2);
+}
+
+/* ---- Hero status chips ---- */
+.hs{
+  background: rgba(255,255,255,.04) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-brd) !important;
+  border-radius: 100px;
+}
+
+/* ---- Form inputs glass ---- */
+#contactForm input,
+#contactForm textarea{
+  background: rgba(255,255,255,.03) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-brd) !important;
+  color: var(--ink) !important;
+  border-radius: 14px;
+  transition: all .25s var(--ease);
+}
+#contactForm input:focus,
+#contactForm textarea:focus{
+  background: rgba(255,255,255,.06) !important;
+  border-color: var(--signal) !important;
+  box-shadow: 0 0 0 4px rgba(125,211,252,.12) !important;
+  outline: none !important;
+}
+
+/* ---- Modal box glass ---- */
+.modal-box{
+  background: rgba(13,17,32,.75) !important;
+  backdrop-filter: var(--blur-strong) !important;
+  -webkit-backdrop-filter: var(--blur-strong) !important;
+  border: 1px solid var(--glass-brd) !important;
+  border-radius: 22px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.08) inset,
+    0 30px 80px -20px rgba(0,0,0,.7);
+}
+.modal-backdrop{
+  background: rgba(6,8,20,.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* ---- Marquee bands (dual strip on index) subtle glass ---- */
+.mq-band, .marquee-wrap{
+  background: rgba(255,255,255,.02);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--glass-brd);
+  border-bottom: 1px solid var(--glass-brd);
+}
+
+/* ---- Counters cell glass ---- */
+.count-cell{
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-brd);
+}
+.count-row{ gap: 1px; background: transparent; }
+
+/* ---- "Open menu" overlay panel glass ---- */
+#menuOverlay{
+  background: rgba(6,8,20,.75) !important;
+  backdrop-filter: var(--blur-strong) !important;
+  -webkit-backdrop-filter: var(--blur-strong) !important;
+}
+
+/* ---- Footer CTA glass ---- */
+.footer-cta a{
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---- Back-to-top button glass ---- */
+#toTop{
+  background: rgba(255,255,255,.06) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-brd) !important;
+}
+
+/* ---- Pre-loader fallback matches glass theme ---- */
+#preloader{ background: rgba(6,8,20,.92); backdrop-filter: blur(20px); }
+
+/* ---- Section CSS: let the orbs bleed through sections ---- */
+section{ background: transparent !important; }
+
+/* ---- Responsive — reduce orb intensity on narrow screens ---- */
+@media (max-width: 720px){
+  .bg-orbs .orb{ filter: blur(60px) saturate(140%); opacity: .3; }
+}
+
+/* ---- Reduced motion — pin orbs ---- */
+@media (prefers-reduced-motion: reduce){
+  .bg-orbs .orb{ animation: none !important; opacity: .25; }
+}
+
+/* ---- On weaker devices, backdrop-filter is a cost. Fallback: solid tint. ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))){
+  .project-row, .pillar, .stat-box, .cap-card, .ev-card, .building-card,
+  .cert-card, .cs-block, .philo-block, .jrow, .hero-portrait, .modal-box,
+  nav, #menuOverlay, .btn.btn-ghost, #contactForm input, #contactForm textarea{
+    background: rgba(13,17,32,.82) !important;
+  }
+}
+
+/* ==========================================================================
+   ADD-ONS: per-page orb palettes, animation toggle, résumé CTA, space fix
+   ========================================================================== */
+
+/* ---- Fix the big hero top-space:
+   The nav is position: fixed (88px tall). Since it doesn't occupy flow, the
+   hero starts at document top and sits BEHIND the nav. The hero's section
+   padding (90px top + 40px .hero override) wasn't enough visual clearance —
+   the real problem was earlier content collapsing. Now with that bug fixed,
+   tighten the hero further so the name sits higher. */
+.hero{
+  padding-top: calc(var(--nav-h) + 24px) !important;
+  padding-bottom: 60px !important;
+  min-height: auto;
+}
+/* First section on every page gets the same nav-aware top padding */
+body > .wrap:first-of-type,
+section:first-of-type,
+main > section:first-of-type{
+  padding-top: calc(var(--nav-h) + 20px);
+}
+
+/* ========================= PER-PAGE ORB PALETTES ========================== */
+/* Cyan + violet is the default (home). Each other page shifts the mix so the
+   colour that reads behind the glass feels distinct without changing the
+   overall brand. */
+body[data-page="about"]   .bg-orbs .orb-1{ background: radial-gradient(circle at 30% 30%, #a78bfa, transparent 70%); }
+body[data-page="about"]   .bg-orbs .orb-2{ background: radial-gradient(circle at 60% 40%, #c084fc, transparent 70%); }
+body[data-page="about"]   .bg-orbs .orb-3{ background: radial-gradient(circle at 50% 50%, #7dd3fc, transparent 70%); opacity: .25; }
+body[data-page="about"]   .bg-orbs .orb-4{ background: radial-gradient(circle at 40% 60%, #a855f7, transparent 70%); }
+
+body[data-page="work"]    .bg-orbs .orb-1{ background: radial-gradient(circle at 30% 30%, #7dd3fc, transparent 70%); }
+body[data-page="work"]    .bg-orbs .orb-2{ background: radial-gradient(circle at 60% 40%, #0ea5e9, transparent 70%); }
+body[data-page="work"]    .bg-orbs .orb-3{ background: radial-gradient(circle at 50% 50%, #38bdf8, transparent 70%); }
+body[data-page="work"]    .bg-orbs .orb-4{ background: radial-gradient(circle at 40% 60%, #a78bfa, transparent 70%); opacity: .22; }
+
+body[data-page="journey"] .bg-orbs .orb-1{ background: radial-gradient(circle at 30% 30%, #2dd4bf, transparent 70%); }
+body[data-page="journey"] .bg-orbs .orb-2{ background: radial-gradient(circle at 60% 40%, #a78bfa, transparent 70%); }
+body[data-page="journey"] .bg-orbs .orb-3{ background: radial-gradient(circle at 50% 50%, #0ea5e9, transparent 70%); }
+body[data-page="journey"] .bg-orbs .orb-4{ background: radial-gradient(circle at 40% 60%, #8b5cf6, transparent 70%); }
+
+body[data-page="certs"]   .bg-orbs .orb-1{ background: radial-gradient(circle at 30% 30%, #34d399, transparent 70%); opacity: .32; }
+body[data-page="certs"]   .bg-orbs .orb-2{ background: radial-gradient(circle at 60% 40%, #7dd3fc, transparent 70%); }
+body[data-page="certs"]   .bg-orbs .orb-3{ background: radial-gradient(circle at 50% 50%, #a78bfa, transparent 70%); opacity: .28; }
+body[data-page="certs"]   .bg-orbs .orb-4{ background: radial-gradient(circle at 40% 60%, #10b981, transparent 70%); opacity: .3; }
+
+body[data-page="contact"] .bg-orbs .orb-1{ background: radial-gradient(circle at 30% 30%, #f472b6, transparent 70%); opacity: .34; }
+body[data-page="contact"] .bg-orbs .orb-2{ background: radial-gradient(circle at 60% 40%, #7dd3fc, transparent 70%); }
+body[data-page="contact"] .bg-orbs .orb-3{ background: radial-gradient(circle at 50% 50%, #a78bfa, transparent 70%); }
+body[data-page="contact"] .bg-orbs .orb-4{ background: radial-gradient(circle at 40% 60%, #ec4899, transparent 70%); opacity: .3; }
+
+/* ========================= ANIMATION PAUSE/PLAY =========================== */
+/* data-anim-paused is toggled by JS on <html>. When set, orb animations stop. */
+html[data-anim-paused] .bg-orbs .orb{ animation-play-state: paused !important; }
+
+/* Floating toggle button — bottom-left so it doesn't fight #toTop */
+.anim-toggle{
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 60;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100px;
+  background: rgba(255,255,255,.06);
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid var(--glass-brd);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: .7;
+  transition: all .25s var(--ease);
+}
+.anim-toggle:hover{
+  opacity: 1;
+  border-color: var(--signal);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px -12px rgba(125,211,252,.4);
+}
+.anim-toggle svg{ width: 14px; height: 14px; fill: currentColor; display: block; }
+.anim-toggle .icon-play{ display: none; }
+html[data-anim-paused] .anim-toggle .icon-pause{ display: none; }
+html[data-anim-paused] .anim-toggle .icon-play{ display: block; margin-left: 1px; }
+
+@media (max-width: 720px){
+  .anim-toggle{ bottom: 18px; left: 18px; width: 38px; height: 38px; }
+}
+
+/* ========================= RÉSUMÉ CTA IN NAV ============================== */
+.nav-resume{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 18px;
+  padding: 6px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: lowercase;
+  color: var(--signal-ink) !important;
+  background: var(--signal);
+  border-radius: 100px;
+  transition: all .25s var(--ease);
+  box-shadow: 0 6px 18px -8px rgba(125,211,252,.5);
+}
+.nav-resume:hover{
+  background: var(--grad-neural);
+  color: var(--signal-ink) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(125,211,252,.55),
+              0 6px 16px -10px rgba(167,139,250,.5);
+}
+.nav-resume .dl-icon{
+  font-size: 13px;
+  line-height: 1;
+}
+.nav-resume::before{ content: none !important; }
+
+/* Mobile-menu résumé link — big pill */
+.menu-resume{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 14px 28px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  color: var(--signal-ink) !important;
+  background: var(--grad-neural);
+  border-radius: 100px;
+  box-shadow: 0 10px 30px -12px rgba(125,211,252,.55);
+}
+.menu-resume:hover{ transform: translateY(-1px); color: var(--signal-ink) !important; }
+
+/* Hide the résumé pill in nav on narrow screens (mobile menu takes over) */
+@media (max-width: 960px){
+  .nav-resume{ display: none; }
 }
