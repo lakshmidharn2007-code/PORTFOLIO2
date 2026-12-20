@@ -870,46 +870,43 @@ html[data-anim-paused] #cursor-trail{ display: none; }
 #path .section-title{ margin-bottom: 44px !important; }
 
 /* ==========================================================================
-   PAGE TRANSITION LOADER (#pt) — see js/page-transition.js
+   PAGE TRANSITION — branded loader, ~1s (see js/page-transition.js)
+   0–0.5s  name rises, net pulses, line fills · 0.5–1.0s panels sweep up
    ========================================================================== */
-#preloader{ display: none !important; }          /* replaced by #pt */
+#preloader{ display: none !important; }
 html.pt-lock, html.pt-lock body{ overflow: hidden; }
 
 #pt{
-  position: fixed; inset: 0;
-  z-index: 9990;                                  /* below the home intro (10000) */
-  pointer-events: auto;
-  animation: pt-failsafe 0s 4s forwards;          /* if JS never runs, get out of the way */
+  position: fixed; inset: 0; z-index: 9990; pointer-events: auto;
+  animation: pt-failsafe 0s 3s forwards;
 }
 @keyframes pt-failsafe{ to{ visibility: hidden; pointer-events: none; } }
 #pt.pt-hidden{ visibility: hidden; pointer-events: none; }
 
-/* five panels that cover the screen */
+/* panels */
 .pt-panels{ position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
 .pt-panels i{
   display: block;
   background: linear-gradient(180deg, #070a18 0%, #0b1026 100%);
   border-right: 1px solid rgba(125,211,252,.05);
-  transform: scaleY(1);
-  transform-origin: top;
-  transition: transform .62s cubic-bezier(.76,0,.24,1);
-  transition-delay: calc(var(--k) * 55ms);
+  transform: scaleY(1); transform-origin: top;
+  transition: transform .38s cubic-bezier(.76,0,.24,1);
+  transition-delay: calc(var(--k) * 32ms);
 }
 #pt.pt-done .pt-panels i{ transform: scaleY(0); }
 #pt.pt-leave .pt-panels i{
   transform-origin: bottom;
-  animation: pt-cover .5s cubic-bezier(.76,0,.24,1) both;
-  animation-delay: calc(var(--k) * 45ms);
+  animation: pt-cover .28s cubic-bezier(.76,0,.24,1) both;
+  animation-delay: calc(var(--k) * 25ms);
 }
 @keyframes pt-cover{ from{ transform: scaleY(0); } to{ transform: scaleY(1); } }
 
-/* soft glow behind the stage */
 .pt-panels::after{
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 40% 35% at 50% 48%, rgba(125,211,252,.10), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 50% 48%, rgba(125,211,252,.11), transparent 70%),
     radial-gradient(ellipse 30% 30% at 58% 56%, rgba(167,139,250,.10), transparent 70%);
-  transition: opacity .4s;
+  transition: opacity .25s;
 }
 #pt.pt-done .pt-panels::after, #pt.pt-leave .pt-panels::after{ opacity: 0; }
 
@@ -917,55 +914,136 @@ html.pt-lock, html.pt-lock body{ overflow: hidden; }
 .pt-stage{
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 16px; text-align: center; padding: 24px;
-  transition: opacity .32s ease, transform .45s cubic-bezier(.22,1,.36,1);
+  gap: 14px; text-align: center; padding: 24px;
+  transition: opacity .2s ease, transform .3s cubic-bezier(.22,1,.36,1);
 }
-#pt.pt-done .pt-stage, #pt.pt-leave .pt-stage{ opacity: 0; transform: translateY(-18px); }
+#pt.pt-done .pt-stage{ opacity: 0; transform: translateY(-14px); }
+#pt.pt-leave .pt-stage{ opacity: 0; transition: none; }
 
-.pt-net{ width: 132px; height: 66px; margin-bottom: 6px; }
-.pt-net line{
-  stroke: rgba(125,211,252,.35); stroke-width: 1;
-  stroke-dasharray: 3 5; animation: pt-flow 1s linear infinite;
-}
-.pt-net circle{ fill: #7dd3fc; animation: pt-node 1.2s ease-in-out infinite; }
+.pt-net{ width: 116px; height: 58px; margin-bottom: 4px; }
+.pt-net line{ stroke: rgba(125,211,252,.35); stroke-width: 1; stroke-dasharray: 3 5; animation: pt-flow .8s linear infinite; }
+.pt-net circle{ fill: #7dd3fc; animation: pt-node .8s ease-in-out infinite; }
 .pt-net circle.v{ fill: #a78bfa; }
-.pt-net .l2 circle{ animation-delay: .2s; } .pt-net .l3 circle{ animation-delay: .4s; }
+.pt-net .l2 circle{ animation-delay: .13s; } .pt-net .l3 circle{ animation-delay: .26s; }
 @keyframes pt-flow{ to{ stroke-dashoffset: -16; } }
 @keyframes pt-node{ 0%,100%{ opacity: .35; } 50%{ opacity: 1; } }
 
 .pt-idx{
-  font-family: var(--mono); font-size: 11px; letter-spacing: .32em;
-  color: var(--signal); text-transform: uppercase;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .32em; color: var(--signal);
+  opacity: 0; animation: pt-fade .3s ease forwards;
 }
+@keyframes pt-fade{ to{ opacity: 1; } }
 .pt-title{
   font-family: var(--display); font-weight: 700;
-  font-size: clamp(44px, 8vw, 104px); line-height: 1; letter-spacing: -.045em;
+  font-size: clamp(44px, 8vw, 100px); line-height: 1; letter-spacing: -.045em;
   color: var(--ink); overflow: hidden; padding-bottom: .06em; white-space: nowrap;
 }
 .pt-title span, .pt-title em{
-  display: inline-block; font-style: normal;
-  transform: translateY(110%);
-  animation: pt-rise .7s cubic-bezier(.22,1,.36,1) forwards;
-  animation-delay: calc(80ms + var(--i) * 38ms);
+  display: inline-block; font-style: normal; transform: translateY(110%);
+  animation: pt-rise .34s cubic-bezier(.22,1,.36,1) forwards;
+  animation-delay: calc(20ms + var(--i) * 16ms);
 }
 .pt-title em{ color: var(--signal); }
 @keyframes pt-rise{ to{ transform: translateY(0); } }
 
-.pt-status{
-  font-family: var(--mono); font-size: 12px; letter-spacing: .06em;
-  color: var(--ink-dim); min-height: 1.5em;
-}
-.pt-bar{
-  width: min(340px, 72vw); height: 2px; border-radius: 2px;
-  background: rgba(255,255,255,.08); overflow: hidden;
-}
+.pt-bar{ width: min(300px, 70vw); height: 2px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
 .pt-bar i{
   display: block; height: 100%; width: 0;
   background: linear-gradient(90deg, #7dd3fc, #a78bfa);
   box-shadow: 0 0 12px rgba(125,211,252,.7);
+  transition: width .42s cubic-bezier(.4,0,.2,1);
 }
-.pt-count{
-  font-family: var(--mono); font-size: 12px; letter-spacing: .2em;
-  color: var(--ink-faint); font-variant-numeric: tabular-nums;
-}
+#pt.pt-run .pt-bar i{ width: 100%; }
+
+/* first section rises as the panels lift */
+html.pt-enter section:first-of-type > .wrap{ animation: pt-up .55s cubic-bezier(.22,1,.36,1) both; }
+@keyframes pt-up{ from{ opacity: 0; transform: translateY(16px); } to{ opacity: 1; transform: none; } }
+
 @media (prefers-reduced-motion: reduce){ #pt{ display: none !important; } }
+
+
+/* ==========================================================================
+   MOBILE / NARROW MENU — redesign
+   The menu list is a <nav>, so it was picking up the glass top-bar styles
+   (dark box + border). The résumé link sits inside it and inherited the
+   giant menu font. Both fixed here.
+   ========================================================================== */
+/* keep the full top nav down to 980px (6 links + résumé fit comfortably) */
+@media (max-width: 1150px) and (min-width: 981px){
+  .nav-links-inline{ display: flex !important; }
+  .menu-btn{ display: none !important; }
+}
+nav.menu-links, nav#rail{
+  background: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border: 0 !important; box-shadow: none !important;
+}
+#menuOverlay{
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: 34px !important;
+  padding: calc(var(--nav-h) + 16px) 28px 28px !important;
+  background: linear-gradient(160deg, rgba(11,16,34,.92), rgba(6,8,20,.96)) !important;
+}
+.menu-links{
+  display: flex !important; flex-direction: column; gap: 0 !important;
+  width: min(560px, 100%) !important; margin: 0 auto;
+}
+.menu-links a:not(.menu-resume){
+  display: grid !important;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center; gap: 0 !important;
+  font-family: var(--display); font-weight: 600;
+  font-size: clamp(28px, 7vw, 42px) !important;
+  line-height: 1.1; letter-spacing: -.03em;
+  padding: 13px 4px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+.menu-links a:not(.menu-resume) .midx{
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  letter-spacing: .08em; color: var(--signal); opacity: .75;
+}
+.menu-links a:not(.menu-resume)::after{
+  content: "\2192"; font-family: var(--mono); font-size: 18px;
+  color: var(--ink-faint);
+  transform: translateX(-6px); opacity: .6;
+  transition: transform .25s var(--ease), opacity .25s, color .25s;
+}
+.menu-links a:not(.menu-resume):hover::after,
+.menu-links a.active::after{ transform: none; opacity: 1; color: var(--signal); }
+.menu-links a.active{
+  background: linear-gradient(90deg, #7dd3fc, #a78bfa);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.menu-links a.active .midx{ -webkit-text-fill-color: var(--signal); }
+
+/* staggered entrance */
+.menu-links a:nth-child(1){ transition-delay: .03s; } .menu-links a:nth-child(2){ transition-delay: .07s; }
+.menu-links a:nth-child(3){ transition-delay: .11s; } .menu-links a:nth-child(4){ transition-delay: .15s; }
+.menu-links a:nth-child(5){ transition-delay: .19s; } .menu-links a:nth-child(6){ transition-delay: .23s; }
+.menu-links a:nth-child(7){ transition-delay: .27s; }
+
+/* résumé button: normal size, full width */
+.menu-links a.menu-resume{
+  display: flex !important; justify-content: center; align-items: center; gap: 8px;
+  width: 100%; margin-top: 26px !important;
+  padding: 15px 22px !important;
+  font-family: var(--mono) !important; font-size: 13px !important; font-weight: 600 !important;
+  line-height: 1.2 !important; letter-spacing: .08em !important;
+  color: var(--signal-ink) !important;
+  background: linear-gradient(135deg, #7dd3fc, #a78bfa) !important;
+  border-radius: 100px; border: 0 !important;
+  box-shadow: 0 10px 28px -12px rgba(125,211,252,.6);
+}
+.menu-foot{ width: min(560px, 100%) !important; margin: 0 auto; align-items: center; }
+
+@media (max-height: 640px){                       /* short phones / landscape */
+  .menu-links a:not(.menu-resume){ font-size: 24px !important; padding: 9px 4px; }
+  #menuOverlay{ gap: 20px !important; }
+}
+
+/* menu rows span the full width: numbers line up left, arrows line up right */
+.menu-links{ align-items: stretch !important; text-align: left !important; }
+.menu-links a{ width: 100% !important; align-self: stretch !important; justify-content: initial; }
+.menu-links a:not(.menu-resume) .midx{ text-align: left; }

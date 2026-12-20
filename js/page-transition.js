@@ -1,88 +1,96 @@
 /* ==========================================================================
-   PAGE TRANSITION — plays on every page.
-   Enter: glass loader (neural net, page name, progress 000→100, ML status
-          lines), then five panels sweep up to reveal the page (~1s).
-   Leave: clicking an internal link sweeps the panels back in, then navigates,
-          so the next page's loader continues the motion seamlessly.
-   The loader markup is static in each HTML file (no flash of content); a CSS
-   failsafe hides it after 4s if this script ever fails to run.
-   Skipped when: the home-page intro is already playing, or the visitor has
-   reduced motion turned on.
+   PAGE TRANSITION — branded, ~1s.
+   Enter (≈0.95s): page number + name rise in, neural net pulses, progress line
+                  fills (0–0.44s); then five panels sweep up to reveal the page
+                  (0.44–0.95s) while the first section rises in.
+   Leave (0.38s): clicking an internal link sweeps the panels in, then
+                  navigates; the next page's loader continues the motion.
+   Pages are prefetched on hover/touch so the loader never waits on network.
+   Skipped when the home intro is playing or reduced motion is on.
+   A CSS failsafe clears the loader after 3s if this script never runs.
    ========================================================================== */
 (() => {
   const pt = document.getElementById('pt');
   if (!pt) return;
-  pt.style.animation = 'none';            // JS is running: cancel the CSS failsafe
+  pt.style.animation = 'none';                    // JS is alive: cancel failsafe
 
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const introPlaying = !!document.getElementById('intro');  // intro.js removes it when not playing
+  const introPlaying = !!document.getElementById('intro');
+  const REVEAL_AT = 440, HIDE_AT = 960, LEAVE_MS = 380;
 
-  // Split the page title into letters so they can rise in sequence
+  // split the page name into letters for the rise-in
   const title = pt.querySelector('.pt-title');
   if (title && title.dataset.split !== '1') {
     const text = title.textContent.trim();
     title.textContent = '';
-    [...text].forEach((ch, i) => {
-      const s = document.createElement('span');
+    [...text, '.'].forEach((ch, i) => {
+      const s = document.createElement(i === text.length ? 'em' : 'span');
       s.textContent = ch === ' ' ? '\u00A0' : ch;
       s.style.setProperty('--i', i);
       title.appendChild(s);
     });
-    const dot = document.createElement('em');
-    dot.textContent = '.';
-    dot.style.setProperty('--i', text.length);
-    title.appendChild(dot);
     title.dataset.split = '1';
   }
 
   const hide = () => { pt.classList.add('pt-hidden'); root.classList.remove('pt-lock'); };
 
-  /* ------------------------------- enter -------------------------------- */
+  /* ---------------- enter ---------------- */
   if (reduce || introPlaying) {
     pt.classList.add('pt-done');
     hide();
   } else {
     root.classList.add('pt-lock');
-    const bar = pt.querySelector('.pt-bar i');
-    const count = pt.querySelector('.pt-count');
-    const status = pt.querySelector('.pt-status');
-    const steps = ['tokenizing', 'embedding', 'retrieving', 'grounding', 'rendering'];
-    const DUR = 950, t0 = performance.now();
-    (function tick(now) {
-      const p = Math.min(1, (now - t0) / DUR);
-      const e = 1 - Math.pow(1 - p, 3);
-      if (bar) bar.style.width = (e * 100).toFixed(1) + '%';
-      if (count) count.textContent = String(Math.round(e * 100)).padStart(3, '0');
-      if (status) status.textContent = '› ' + steps[Math.min(steps.length - 1, Math.floor(e * steps.length))] + '…';
-      if (p < 1) { requestAnimationFrame(tick); return; }
-      setTimeout(() => {
-        pt.classList.add('pt-done');        // stage fades, panels sweep up
-        root.classList.remove('pt-lock');
-        setTimeout(hide, 900);
-      }, 140);
-    })(t0);
+    requestAnimationFrame(() => pt.classList.add('pt-run'));      // starts the progress line
+    setTimeout(() => {
+      pt.classList.add('pt-done');                                  // stage fades, panels sweep up
+      root.classList.remove('pt-lock');
+      root.classList.add('pt-enter');                               // first section rises in
+    }, REVEAL_AT);
+    setTimeout(() => { hide(); root.classList.remove('pt-enter'); }, HIDE_AT);
   }
 
-  /* ------------------------------- leave -------------------------------- */
+  /* ---------------- internal page links ---------------- */
+  const pageUrl = (a) => {
+    if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return null;
+    let url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (e) { return null; }
+    if (url.origin !== location.origin) return null;
+    if (!/(\.html?|\/)$/.test(url.pathname)) return null;
+    if (url.pathname === location.pathname) return null;
+    return url;
+  };
+
+  /* ---------------- prefetch on intent ---------------- */
+  const fetched = new Set();
+  const prefetch = (e) => {
+    const url = pageUrl(e.target.closest && e.target.closest('a[href]'));
+    if (!url || fetched.has(url.href)) return;
+    fetched.add(url.href);
+    const l = document.createElement('link');
+    l.rel = 'prefetch'; l.href = url.href;
+    document.head.appendChild(l);
+  };
+  document.addEventListener('mouseover', prefetch, { passive: true });
+  document.addEventListener('touchstart', prefetch, { passive: true });
+
+  /* ---------------- leave ---------------- */
   document.addEventListener('click', (e) => {
     if (reduce || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const a = e.target.closest('a[href]');
-    if (!a || a.hasAttribute('download') || (a.target && a.target !== '_self')) return;
-    let url;
-    try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
-    if (url.origin !== location.origin) return;                 // external link
-    if (!/(\.html?|\/)$/.test(url.pathname)) return;            // not a page (pdf, image…)
-    if (url.pathname === location.pathname) return;             // same page / #anchor
+    const url = pageUrl(e.target.closest('a[href]'));
+    if (!url) return;
     e.preventDefault();
-    pt.classList.remove('pt-hidden', 'pt-done');
+    pt.classList.remove('pt-hidden', 'pt-done', 'pt-run');
     pt.classList.add('pt-leave');
     root.classList.add('pt-lock');
-    setTimeout(() => { location.href = url.href; }, 560);
+    setTimeout(() => { location.href = url.href; }, LEAVE_MS);
   });
 
-  // Back/forward cache restores the page with the cover still up — clear it
+  // back/forward cache restores the page with the cover up — clear it
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) { pt.classList.remove('pt-leave'); pt.classList.add('pt-done'); hide(); }
+    if (!e.persisted) return;
+    pt.classList.remove('pt-leave');
+    pt.classList.add('pt-done');
+    hide();
   });
 })();
