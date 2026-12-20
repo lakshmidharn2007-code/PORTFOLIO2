@@ -46,6 +46,25 @@
   <div class="orb orb-4"></div>
 </div>
 
+<!-- Page transition loader (js/page-transition.js) -->
+<div id="pt" aria-hidden="true">
+  <div class="pt-panels"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i></div>
+  <div class="pt-stage">
+    <svg class="pt-net" viewBox="0 0 132 66" aria-hidden="true">
+      <g><line x1="12" y1="12" x2="66" y2="8"/><line x1="12" y1="12" x2="66" y2="33"/><line x1="12" y1="33" x2="66" y2="8"/><line x1="12" y1="33" x2="66" y2="58"/><line x1="12" y1="54" x2="66" y2="33"/><line x1="12" y1="54" x2="66" y2="58"/>
+         <line x1="66" y1="8" x2="120" y2="22"/><line x1="66" y1="33" x2="120" y2="22"/><line x1="66" y1="33" x2="120" y2="44"/><line x1="66" y1="58" x2="120" y2="44"/></g>
+      <g class="l1"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="33" r="3"/><circle cx="12" cy="54" r="3"/></g>
+      <g class="l2"><circle cx="66" cy="8" r="3" class="v"/><circle cx="66" cy="33" r="3" class="v"/><circle cx="66" cy="58" r="3" class="v"/></g>
+      <g class="l3"><circle cx="120" cy="22" r="3.5"/><circle cx="120" cy="44" r="3.5"/></g>
+    </svg>
+    <div class="pt-idx">06 / 06</div>
+    <div class="pt-title">Contact</div>
+    <div class="pt-status">› initializing…</div>
+    <div class="pt-bar"><i></i></div>
+    <div class="pt-count">000</div>
+  </div>
+</div>
+
 <div id="progress"></div>
 
 <div id="preloader">
@@ -205,6 +224,7 @@
 <script src="js/main.js"></script>
 <script src="js/v2.js"></script>
 <script src="js/bg-anim.js"></script>
+<script src="js/page-transition.js"></script>
 <button id="animToggle" class="anim-toggle" aria-label="Pause background animation" aria-pressed="false" title="Pause animations">
   <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>
   <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3l9 5-9 5V3z"/></svg>
